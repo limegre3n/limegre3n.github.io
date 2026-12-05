@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table-card mocks (D-001)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@700&family=Archivo+Black&family=DM+Sans:wght@800&family=Cormorant+Garamond:wght@600&family=Spectral:wght@500&display=swap">
+<style>
+/* Six A6 table-card mocks, one per candidate, at print size. Open in a browser and print at 100%: each card is 105 x 148 mm. Sample only: the Event Kit prints the real cards per event. */
+*{box-sizing:border-box}
+body{margin:0;background:#e6e6e2;font-family:"Public Sans",system-ui,sans-serif;color:#161b1a}
+.intro{max-width:900px;margin:0 auto;padding:24px 16px 8px}
+.intro h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 6px}
+.intro p{margin:0 0 6px;font-size:.92rem;color:#545b59}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,105mm);gap:10mm;justify-content:center;padding:16px}
+.tcard{width:105mm;height:148mm;padding:11mm 10mm;display:flex;flex-direction:column;justify-content:space-between;background:var(--c-bg);color:var(--c-ink);position:relative;overflow:hidden;break-inside:avoid;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.tc-word{font-size:11mm;line-height:1;margin:0}
+.tc-sub{font-family:"IBM Plex Mono",monospace;font-size:3mm;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:3mm}
+.tc-qr{display:flex;justify-content:center;margin:4mm 0}
+.tc-qr svg{width:52mm;height:52mm;background:#fff;padding:3.5mm;border-radius:2mm;box-shadow:0 0 0 .3mm rgba(0,0,0,.08)}
+.tc-how{font-size:3.4mm;line-height:1.4;text-align:center;margin:0}
+.tc-how b{display:block;font-size:3.8mm;margin-bottom:1mm}
+.tc-foot{display:flex;justify-content:space-between;align-items:flex-end;font-family:"IBM Plex Mono",monospace;font-size:2.8mm;letter-spacing:.06em;opacity:.8;border-top:.3mm solid color-mix(in srgb,var(--c-ink) 25%,transparent);padding-top:3mm;gap:4mm}
+.skin-rollcall{--c-bg:#f6f3ec;--c-ink:#141414;--c-acc:#e8b931}
+.skin-rollcall .tc-word{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:14mm}
+.skin-rollcall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4mm;background:repeating-linear-gradient(90deg,#141414 0 5mm,var(--c-acc) 5mm 10mm)}
+.skin-noretakes{--c-bg:#fbf7ef;--c-ink:#1a1a1a;--c-acc:#e03a2f}
+.skin-noretakes .tc-word{font-family:"Archivo Black","Arial Black",sans-serif;text-transform:uppercase;font-size:9.5mm;color:var(--c-acc)}
+.skin-proof{--c-bg:#1f3d2b;--c-ink:#f1efe8;--c-acc:#c9c4b4}
+.skin-proof .tc-word{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:14mm}
+.skin-proof .tc-qr svg{box-shadow:0 0 0 1mm #fff,0 0 0 1.3mm var(--c-acc)}
+.skin-flashback{--c-bg:#1b2440;--c-ink:#f4f1ea;--c-acc:#ff8a3d}
+.skin-flashback .tc-word{font-family:"DM Sans",system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:10mm}
+.skin-flashback .tc-sub{color:var(--c-acc);opacity:1}
+.skin-saga{--c-bg:#f7efe2;--c-ink:#2a1f1a;--c-acc:#b5221b}
+.skin-saga .tc-word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:16mm}
+.skin-saga .tc-word::after{content:"";display:inline-block;width:.32em;height:.4em;border-radius:50%;background:var(--c-acc);margin-left:.12em}
+.skin-latent{--c-bg:#0f0f10;--c-ink:#ebe6dc;--c-acc:#d97b1e}
+.skin-latent .tc-word{font-family:"Spectral",Georgia,serif;font-weight:500;font-size:13mm;background:linear-gradient(90deg,#ebe6dc 40%,rgba(235,230,220,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+.skin-latent .tc-sub{color:var(--c-acc);opacity:1}
+@media print{body{background:#fff}.intro{display:none}.sheet{gap:0;padding:0}.tcard{box-shadow:none;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A6;margin:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h29v29H0z"/><path stroke="#000" d="M0 0.5h7m1 0h3m4 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h2m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h3m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m7 0h2m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m1 0h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m3 0h3m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h5m2 0h2M0 8.5h1m1 0h2m1 0h3m5 0h2m1 0h4m2 0h1m2 0h1m1 0h2M1 9.5h4m2 0h1m1 0h3m3 0h6m1 0h3m3 0h1M0 10.5h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m7 0h2M2 11.5h2m6 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h1M1 12.5h1m1 0h1m1 0h4m7 0h2m1 0h1m5 0h2M0 13.5h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m5 0h2m1 0h1m3 0h3M1 14.5h1m3 0h3m1 0h1m1 0h1m2 0h1m2 0h5m1 0h1m2 0h3M3 15.5h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h2m2 0h1m2 0h1M2 16.5h2m2 0h1m1 0h1m3 0h1m6 0h3m1 0h3m1 0h1M2 17.5h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h3M0 18.5h1m5 0h1m2 0h1m2 0h1m4 0h1m2 0h1m3 0h1m1 0h1M2 19.5h1m1 0h1m2 0h2m1 0h1m4 0h5m1 0h1m1 0h2m1 0h1M1 20.5h2m1 0h10m1 0h1m4 0h7M8 21.5h1m1 0h6m1 0h2m1 0h1m3 0h5M0 22.5h7m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m5 0h2m2 0h1m3 0h2m1 0h1M0 24.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m4 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m4 0h2m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m3 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m4 0h1m1 0h1m3 0h1m1 0h4m1 0h1M0 28.5h7m1 0h1m3 0h6m1 0h2m1 0h1m4 0h1"/></symbol></defs></svg>
+<div class="intro">
+  <h1>Table-card mocks, D-001</h1>
+  <p>One A6 card per name candidate. Print at 100% to hold them at real size. The QR is a real code to a demo link (example.com), not an event; the Event Kit prints the real cards.</p>
+  <p>Order: Roll Call (recommended), Saga (alternative), Flashback, No Retakes, Proof, Latent.</p>
+</div>
+<div class="sheet">
+  <div class="tcard skin-rollcall"><div><p class="tc-word">Roll Call</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+  <div class="tcard skin-saga"><div><p class="tc-word">Saga</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+  <div class="tcard skin-flashback"><div><p class="tc-word">Flashback</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+  <div class="tcard skin-noretakes"><div><p class="tc-word">No Retakes</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+  <div class="tcard skin-proof"><div><p class="tc-word">Proof</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+  <div class="tcard skin-latent"><div><p class="tc-word">Latent</p><div class="tc-sub">guest camera · table 12</div></div><div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR"><use href="#qr"/></svg></div><p class="tc-how"><b>Scan. Shoot. See it after the night.</b>No app. A few shots each. No previews, no retakes.</p><div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div></div>
+</div>
+</body>
+</html>
