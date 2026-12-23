@@ -13,7 +13,12 @@ service cloud.firestore {
     // ADMIN-012 / CONTRACTS §4: the business (owner) carries `owner: true` on top of
     // `admin: true`; the couple's login is admin only.
     function isOwner() { return isAdmin() && request.auth.token.get('owner', false) == true; }
-    function hasGallery() { return isSignedIn() && request.auth.token.get('gallery', false) == true; }
+    // A demo reset bumps config/event.demoEpoch and so voids every earlier unlock; real
+    // events have neither value, and 0 == 0 (CONTRACTS §13).
+    function hasGallery() {
+      return isSignedIn() && request.auth.token.get('gallery', false) == true
+        && request.auth.token.get('galleryEpoch', 0) == eventCfg().get('demoEpoch', 0);
+    }
     function eventCfg() {
       return get(/databases/$(database)/documents/config/event).data;
     }
@@ -46,6 +51,7 @@ service cloud.firestore {
       // event or mint unlimited snaps.
       allow update: if isAdmin()
         && changed().hasOnly(['paused', 'galleryReleased', 'dateStamp', 'theme',
+                              'revealMode', 'revealAt',
                               'coupleNames', 'eventDateText', 'startAt', 'endAt'])
         && request.resource.data.slug == resource.data.slug
         && request.resource.data.defaultSnaps == resource.data.defaultSnaps
@@ -55,6 +61,12 @@ service cloud.firestore {
         // dateStamp arrived after launch: an event doc created before it exists must
         // keep accepting pause/release updates, so it is only validated when present.
         && (!('dateStamp' in request.resource.data) || request.resource.data.dateStamp is bool)
+        // ADMIN-013: when the live wall shows the photos. Optional, like dateStamp.
+        && (!('revealMode' in request.resource.data)
+            || request.resource.data.revealMode in ['live', 'timed', 'later'])
+        && (!('revealAt' in request.resource.data)
+            || request.resource.data.revealAt == null
+            || request.resource.data.revealAt is timestamp)
         && request.resource.data.startAt is timestamp
         && request.resource.data.endAt is timestamp
         // ADMIN-012: only the owner moves the camera window. A hijacked or curious

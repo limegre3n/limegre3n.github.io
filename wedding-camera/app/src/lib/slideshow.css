@@ -205,6 +205,39 @@
   font-size: 0.95rem; color: var(--tv-ink-2);
 }
 
+/* ── holding screen before the reveal (ADMIN-013) ────────────────── */
+.tv-hold {
+  position: absolute; inset: 0;
+  display: grid; align-items: center;
+  padding: 6vh 46vw 6vh clamp(1.2rem, 7vw, 8rem);
+  background: var(--tv-hold-bg, #14110f);
+}
+.tv-hold-words { display: grid; gap: clamp(0.5rem, 1.6vh, 1.2rem); min-width: 0; }
+.tv-hold-names { font-size: clamp(1rem, 2vw, 1.8rem); color: var(--tv-ink-2); overflow-wrap: anywhere; }
+.tv-hold-title { font-size: clamp(1.7rem, 4.4vw, 4.4rem); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+.tv-hold-clock {
+  font-family: var(--tv-mono); font-variant-numeric: tabular-nums;
+  font-size: clamp(3.4rem, 11vw, 11rem); font-weight: 700; line-height: 1;
+  color: var(--tv-accent);
+}
+.tv-hold-count { font-size: clamp(0.95rem, 1.7vw, 1.6rem); color: var(--tv-ink-2); }
+.tv[data-held='true'] .tv-scrim,
+.tv[data-held='true'] .tv-meta { display: none; }
+.tv[data-held='true'] .tv-card {
+  right: 23vw; bottom: auto; top: 50%; transform: translate(50%, -50%);
+}
+.tv[data-held='true'] .tv-qr-label { font-size: clamp(0.95rem, 1.6vw, 1.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .tv-hold[data-final='true'] .tv-hold-clock { animation: tv-pulse 1s ease-out infinite; }
+}
+@keyframes tv-pulse { from { transform: scale(1.12); } to { transform: scale(1); } }
+.tv-hold-clock { transform-origin: left center; }
+@media (orientation: portrait) {
+  .tv-hold { padding: 14vh 1.4rem 0; align-items: start; text-align: center; }
+  .tv-hold-clock { transform-origin: center; }
+  .tv[data-held='true'] .tv-card { right: 50%; top: 68%; }
+}
+
 /* Phone in landscape: the card shrinks but the words stay readable. */
 @media (max-height: 460px) {
   .tv-meta { max-width: 52vw; bottom: 0.7rem; }

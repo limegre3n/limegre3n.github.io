@@ -56,11 +56,13 @@ async function main() {
     await deployWithRetry(id, {
       dryRun,
       log,
-      onRetry: (n, ms) => console.log(`    propagation error — waiting ${ms / 1000}s, retry ${n}/3`),
+      onRetry: (n, ms, why) => console.log(`    Google is still setting this project up — waiting ${ms / 1000}s, retry ${n}/3\n      ${why}`),
     });
   } catch (err) {
     console.log(`✖ update failed after ${((Date.now() - t0) / 1000).toFixed(0)}s\n    ${err.message.split('\n').join('\n    ')}`);
-    console.log(`  Log: events/${id}/run.log. Wait 2 minutes and run the same command again.`);
+    console.log(err.retryable
+      ? `  Google is still setting this project up. Wait 10 minutes and run the same command again. Log: events/${id}/run.log`
+      : `  Waiting will not fix this one. Send the lines above to your Claude session. Log: events/${id}/run.log`);
     return 1;
   }
   if (!dryRun) {

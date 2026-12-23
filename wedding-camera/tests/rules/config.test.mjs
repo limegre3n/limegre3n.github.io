@@ -63,6 +63,25 @@ describe('config/event', () => {
     await assertFails(updateDoc(doc(db, 'config', 'event'), { dateStamp: 1 }));
   });
 
+  test('every host may set the reveal; guests and nonsense are refused (ADMIN-013)', async () => {
+    const ref = (db) => doc(db, 'config', 'event');
+    await assertSucceeds(updateDoc(ref(asAdmin()), { revealMode: 'timed', revealAt: Timestamp.now() }));
+    await assertSucceeds(updateDoc(ref(asAdmin()), { revealMode: 'later', revealAt: null }));
+    await assertSucceeds(updateDoc(ref(asOwner()), { revealMode: 'live', revealAt: null }));
+    await assertFails(updateDoc(ref(asAdmin()), { revealMode: 'never' }));
+    await assertFails(updateDoc(ref(asAdmin()), { revealAt: 'half past nine' }));
+    await assertFails(updateDoc(ref(asGuest()), { revealMode: 'live' }));
+    await assertFails(updateDoc(ref(asGallery()), { revealMode: 'live' }));
+  });
+
+  test('no login can mark an event as a demo or change its session (CONTRACTS §13)', async () => {
+    for (const db of [asGuest(), asAdmin(), asOwner()]) {
+      await assertFails(updateDoc(doc(db, 'config', 'event'), { demo: true }));
+      await assertFails(updateDoc(doc(db, 'config', 'event'), { demoEpoch: 2 }));
+      await assertFails(updateDoc(doc(db, 'config', 'private'), { demo: true }));
+    }
+  });
+
   test('guest and gallery viewer cannot touch the date stamp', async () => {
     await assertFails(updateDoc(doc(asGuest(), 'config', 'event'), { dateStamp: false }));
     await assertFails(updateDoc(doc(asGallery(), 'config', 'event'), { dateStamp: false }));

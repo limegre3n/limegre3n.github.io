@@ -10,6 +10,11 @@ service firebase.storage {
     function isSignedIn() { return request.auth != null; }
     function isAdmin() { return isSignedIn() && request.auth.token.get('admin', false) == true; }
     function hasGallery() { return isSignedIn() && request.auth.token.get('gallery', false) == true; }
+    // Released, and unlocked in the current demo session (always 0 == 0 on a real event).
+    function galleryOpenFor(cfg) {
+      return cfg.galleryReleased == true
+        && request.auth.token.get('galleryEpoch', 0) == cfg.get('demoEpoch', 0);
+    }
     // The object name IS the photo uuid (no extension) — enforce the shape so the
     // finalize function's path parser and photos/{uuid} lookups always line up.
     function isUuid(s) {
@@ -28,8 +33,7 @@ service firebase.storage {
       allow delete: if false;
       allow read: if isAdmin()
         || (hasGallery()
-            && firestore.get(/databases/(default)/documents/config/event)
-                 .data.galleryReleased == true
+            && galleryOpenFor(firestore.get(/databases/(default)/documents/config/event).data)
             && firestore.get(/databases/(default)/documents/photos/$(uuid))
                  .data.status == 'visible');
     }
@@ -41,8 +45,7 @@ service firebase.storage {
     match /developed/{uuid} {
       allow read: if isAdmin()
         || (hasGallery()
-            && firestore.get(/databases/(default)/documents/config/event)
-                 .data.galleryReleased == true
+            && galleryOpenFor(firestore.get(/databases/(default)/documents/config/event).data)
             && firestore.get(/databases/(default)/documents/photos/$(uuid))
                  .data.status == 'visible');
       allow write: if false;

@@ -49,6 +49,12 @@ Ask these in one message (offer the defaults in brackets; accept "default" for a
 10. Gallery PIN: auto-generate (recommended) or a 4–6 digit PIN they choose.
 11. Retention after the camera closes, in days [90] (7–365).
 12. Short label for the project id, ≤10 letters [derived from the names].
+13. Reveal on the big screen: a time (about 30 minutes before the party ends works well), or
+    photos as they arrive [as they arrive]. The host can change it later on the admin page.
+
+If the user wants the **demo event** (one standing project for sales meetings), set
+`"demo": true` and follow `docs/OPERATIONS.md` section 5a. Check `events/*/brief.json` first:
+there should only ever be one demo. Never set it for a real event; the demo wipes itself nightly.
 
 ## 3. Write the brief
 
@@ -101,7 +107,7 @@ bucket, hostingUrl, webConfig and the URLs.
 | budget ⚠ | Non-blocking; relay the console instruction (currency mismatch → `"budgetAmount": "25SGD"`) |
 | firestore: other location | Permanent — ask the user: adopt that region or start over with a new id |
 | storage ⚠ / auth ⚠ | Relay the console instruction, then `--resume` |
-| deploy | Propagation errors are retried automatically; otherwise wait 5 min and `--resume`. Missing installs → `npm install` (root and `functions/`) |
+| deploy | Google's "still setting up" errors are retried automatically. Any other error is printed as is: fix it, waiting will not help. Missing installs → `npm install` (root and `functions/`) |
 | iam | `--from deploy` if functions are missing, else wait a minute and `--resume` |
 | seed / admins | User runs `gcloud auth application-default login`, then `--resume` |
 | verify | Hosting 404 → `--only deploy`; anonymous read denied → check auth step; smoke test skipped is normal before the window |

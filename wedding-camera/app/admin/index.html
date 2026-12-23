@@ -69,6 +69,42 @@
           <button class="btn" type="button" id="live-btn" disabled>Live wall</button>
         </div>
 
+        <!-- ADMIN-013: when the room sees the photos on the big screen. Every host has it. -->
+        <section class="card window-card" id="reveal-card" aria-labelledby="reveal-title">
+          <div class="window-head">
+            <h2 class="window-title" id="reveal-title">Reveal on the big screen</h2>
+            <span class="pill" id="reveal-pill">—</span>
+          </div>
+          <p class="window-status" id="reveal-status" aria-live="polite">—</p>
+          <fieldset class="reveal-modes">
+            <legend class="field-label">When does the live wall show the photos?</legend>
+            <label class="opt" for="reveal-live"><input type="radio" name="reveal-mode" id="reveal-live" value="live" disabled><span>As they arrive</span></label>
+            <label class="opt" for="reveal-timed"><input type="radio" name="reveal-mode" id="reveal-timed" value="timed" disabled><span>All together, at a time I set</span></label>
+            <label class="opt" for="reveal-later"><input type="radio" name="reveal-mode" id="reveal-later" value="later" disabled><span>Not tonight, keep it a surprise</span></label>
+          </fieldset>
+          <label class="field" for="reveal-at" id="reveal-at-field" hidden>
+            <span class="field-label">Reveal at <span class="zone-tag" id="reveal-zone"></span></span>
+            <input type="datetime-local" id="reveal-at" step="60" disabled>
+          </label>
+          <p class="fine muted">About 30 minutes before the end works well. Until then the wall shows the QR code and a countdown. Guests’ phones and the PIN gallery are not affected.</p>
+          <p class="error" id="reveal-error" role="alert" hidden></p>
+          <div class="reveal-actions">
+            <button class="btn" type="button" id="reveal-save-btn" disabled>Save</button>
+            <button class="btn btn-primary" type="button" id="reveal-now-btn" disabled>Reveal now</button>
+          </div>
+        </section>
+
+        <!-- DEMO-001: only on a project marked as a demo, and only for the owner login. -->
+        <section class="card window-card" id="demo-card" aria-labelledby="demo-title" hidden>
+          <div class="window-head">
+            <h2 class="window-title" id="demo-title">Demo</h2>
+            <span class="pill on">Demo event</span>
+          </div>
+          <p class="window-status" id="demo-status" aria-live="polite">Ready for the next couple?</p>
+          <p class="fine muted">Deletes all guests and their photos, locks the gallery and sets the wall to wait. Starter photos stay. This also happens by itself every night at about 4 am.</p>
+          <button class="btn btn-primary" type="button" id="demo-reset-btn">Start a new demo</button>
+        </section>
+
         <!-- ADMIN-012: camera window — owner login only (claim `owner`); the rules
              refuse startAt/endAt writes from anyone else. Hidden until the claim is seen. -->
         <section class="card window-card" id="window-card" aria-labelledby="window-title" hidden>

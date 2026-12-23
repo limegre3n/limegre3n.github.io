@@ -392,7 +392,7 @@ async function stepDeploy(ctx) {
   const { attempts } = await deployWithRetry(ctx.id, {
     dryRun: ctx.dryRun,
     log,
-    onRetry: (n, ms) => detail(`propagation error — waiting ${ms / 1000}s, retry ${n}/3 (--only functions)`),
+    onRetry: (n, ms, why) => detail(`Google is still setting the project up — waiting ${ms / 1000}s, retry ${n}/3: ${why}`),
   });
   return { deployedAt: new Date().toISOString(), deployAttempts: attempts };
 }

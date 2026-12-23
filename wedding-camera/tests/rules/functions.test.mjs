@@ -567,6 +567,36 @@ describe('pause deferral + reconciliation', () => {
   });
 });
 
+describe('resetDemo (DEMO-001)', () => {
+  test('refuses to touch a real event, even for the owner', async () => {
+    const owner = await adminClient();
+    await aauth.setCustomUserClaims(owner.uid, { admin: true, owner: true });
+    await owner.auth.currentUser.getIdToken(true);
+    await withSharedConfig(async () => {
+      const priv = (await adb.doc('config/private').get()).data();
+      assert.notEqual(priv.demo, true, 'fixture must be a real event');
+      const count = async (name) => (await adb.collection(name).count().get()).data().count;
+      const before = [await count('photos'), await count('devices'), await count('results')];
+      assert.ok(before[0] > 0, 'there is something to lose');
+      await expectCode(owner.call('resetDemo'), 'functions/failed-precondition');
+      // Only the boolean true counts — a stray string in the console must not arm it.
+      await adb.doc('config/private').update({ demo: 'true' });
+      try {
+        await expectCode(owner.call('resetDemo'), 'functions/failed-precondition');
+      } finally {
+        await adb.doc('config/private').set(priv);
+      }
+      assert.deepEqual([await count('photos'), await count('devices'), await count('results')], before);
+    });
+  });
+
+  test('is owner-only: a couple’s admin login, a guest and nobody are refused', async () => {
+    await expectCode((await adminClient()).call('resetDemo'), 'functions/permission-denied');
+    await expectCode((await anonClient()).call('resetDemo'), 'functions/permission-denied');
+    await expectCode(newClient().call('resetDemo'), 'functions/permission-denied');
+  });
+});
+
 test('teardown: close client apps', async () => {
   await Promise.all(clientApps.map((a) => deleteApp(a).catch(() => {})));
 });

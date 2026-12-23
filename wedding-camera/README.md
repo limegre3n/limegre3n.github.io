@@ -41,6 +41,8 @@ Each event runs in its own Firebase project, created from one brief file by the 
 `npm run preflight` once per PC, then `npm run new-event -- --brief events/<id>/brief.json`
 (update: `npm run update-event`, shutdown: `npm run retire-event`). Runbook: [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
+The standing **demo event** for sales meetings: `docs/OPERATIONS.md` section 5a.
+
 ## Production setup (one-time, ~30 minutes)
 
 1. Create a Firebase project (console.firebase.google.com) on the **Blaze** plan

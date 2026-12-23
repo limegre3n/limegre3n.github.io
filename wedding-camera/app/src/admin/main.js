@@ -18,6 +18,9 @@ import {
 import { getDownloadURL, ref as storageRef } from 'firebase/storage';
 import { httpsCallable } from 'firebase/functions';
 import { imagePathOf, openSlideshow } from '../lib/slideshow.js';
+import {
+  REVEAL_COUNT_IN_MS, revealModeOf, revealState, suggestRevealAt,
+} from '../lib/reveal.js';
 
 const GRANT_SNAPS = 10;
 
@@ -193,6 +196,8 @@ function renderControls() {
   $('live-btn').disabled = !eventConfig || !eventConfig.slug; // ADMIN-010
   renderStampToggle();                                      // ADMIN-011
   renderWindow();                                           // ADMIN-012
+  renderReveal();                                           // ADMIN-013
+  $('demo-card').hidden = !(ownerMode && eventConfig?.demo === true); // DEMO-001
   if (!eventConfig) {
     pausePill.textContent = 'Uploads —';
     releasePill.textContent = 'Gallery —';
@@ -518,7 +523,161 @@ function setOwnerMode(on) {
     windowTicker = setInterval(renderWindow, WINDOW_TICK_MS);
   }
   renderWindow();
+  $('demo-card').hidden = !(ownerMode && eventConfig?.demo === true);
 }
+
+/* ── demo event (DEMO-001) — owner login, demo projects only ───────── */
+/* The card is a convenience; the server refuses unless config/private.demo is true. */
+$('demo-reset-btn').addEventListener('click', async () => {
+  const guests = photoDocs.filter((p) => !String(p.deviceUid).startsWith('demo-sample-')).length;
+  const ok = await confirmAction({
+    title: 'Start a new demo?',
+    body: `${guests} photo${guests === 1 ? '' : 's'} from this demo will be deleted for good. `
+      + 'Starter photos stay. Phones still open go back to the welcome screen.',
+    confirmLabel: 'Delete and start fresh',
+  });
+  if (!ok) return;
+  const btn = $('demo-reset-btn');
+  btn.disabled = true;
+  btn.classList.add('spin');
+  $('demo-status').textContent = 'Clearing the last demo…';
+  try {
+    const { data } = await httpsCallable(functions, 'resetDemo')();
+    $('demo-status').textContent = `Ready. ${data.samples} starter photo${data.samples === 1 ? '' : 's'} on the wall.`;
+    toast('Clean slate. The same QR code works.', 'good');
+  } catch (error) {
+    $('demo-status').textContent = 'The demo was not cleared.';
+    reportError('Could not start a new demo', error);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('spin');
+  }
+});
+
+/* ── the reveal moment (ADMIN-013) — every host has it ─────────────── */
+/* Only decides when the LIVE WALL starts showing photos. The host still sees and
+ * hides everything in the grid beforehand, and the PIN gallery stays its own
+ * decision (ADMIN-007). Plain config like the date stamp, so no audit doc. */
+let revealBusy = false;
+let revealDirty = false;
+const revealFeeds = new Set();
+let revealTicker = null;
+
+const pickedRevealMode = () => document.querySelector('input[name="reveal-mode"]:checked')?.value || 'live';
+
+function revealStatusText() {
+  const mode = revealModeOf(eventConfig);
+  if (mode === 'live') return 'Photos show on the wall as they arrive.';
+  const { held, at } = revealState(eventConfig);
+  if (!held) return 'Revealed. The wall is showing the photos.';
+  return at ? `The wall is waiting until ${fmtWindowDate(new Date(at))}.` : 'The wall is waiting for you.';
+}
+
+function showRevealError(message) {
+  const node = $('reveal-error');
+  node.textContent = message || '';
+  node.hidden = !message;
+}
+
+function renderReveal() {
+  const ready = Boolean(eventConfig);
+  const state = revealState(eventConfig);
+  $('reveal-status').textContent = ready ? revealStatusText() : '—';
+  const pill = $('reveal-pill');
+  pill.textContent = !ready ? '—' : (state.held ? 'Waiting' : 'Showing');
+  pill.className = `pill ${ready && !state.held ? 'on' : 'warn'}`;
+  if (!revealDirty && !revealBusy) {
+    $(`reveal-${revealModeOf(eventConfig)}`).checked = true;
+    $('reveal-at').value = toLocalInput(toDate(eventConfig?.revealAt));
+  }
+  $('reveal-at-field').hidden = pickedRevealMode() !== 'timed';
+  for (const id of ['reveal-live', 'reveal-timed', 'reveal-later', 'reveal-at']) {
+    $(id).disabled = !ready || revealBusy;
+  }
+  $('reveal-save-btn').disabled = !ready || revealBusy || !revealDirty;
+  $('reveal-now-btn').disabled = !ready || revealBusy || !state.held;
+  // Timed → revealed happens with no config write, so the card ticks on its own.
+  clearTimeout(revealTicker);
+  revealTicker = state.held && state.at
+    ? setTimeout(renderReveal, Math.min(30_000, Math.max(250, state.at - Date.now() + 50))) : null;
+}
+
+/** Subscribe contract of lib/slideshow.js `reveal$`. */
+function revealFeed(onState) {
+  revealFeeds.add(onState);
+  onState(revealState(eventConfig));
+  return () => revealFeeds.delete(onState);
+}
+
+function notifyReveal() {
+  for (const feed of revealFeeds) feed(revealState(eventConfig));
+}
+
+async function writeReveal(patch, doneMessage) {
+  if (revealBusy || !eventConfig) return;
+  revealBusy = true;
+  showRevealError('');
+  renderReveal();
+  try {
+    await updateDoc(doc(db, 'config', 'event'), patch);
+    revealDirty = false;
+    eventConfig = { ...eventConfig, ...patch };
+    notifyReveal();
+    toast(doneMessage, 'good');
+  } catch (error) {
+    reportError('Could not change the reveal', error);
+  } finally {
+    revealBusy = false;
+    renderReveal();
+  }
+}
+
+for (const radio of document.querySelectorAll('input[name="reveal-mode"]')) {
+  radio.addEventListener('change', () => {
+    revealDirty = true;
+    showRevealError('');
+    const current = fromLocalInput($('reveal-at').value);
+    if (radio.value === 'timed' && (!current || current.getTime() <= Date.now())) {
+      const suggestion = suggestRevealAt(eventConfig);
+      $('reveal-at').value = suggestion && suggestion.getTime() > Date.now() ? toLocalInput(suggestion) : '';
+    }
+    renderReveal();
+  });
+}
+$('reveal-at').addEventListener('input', () => { revealDirty = true; showRevealError(''); renderReveal(); });
+$('reveal-zone').textContent = `(${BROWSER_ZONE})`;
+
+$('reveal-save-btn').addEventListener('click', async () => {
+  const mode = pickedRevealMode();
+  if (mode !== 'timed') {
+    await writeReveal({ revealMode: mode, revealAt: null },
+      mode === 'live' ? 'The wall shows photos as they arrive.' : 'The wall waits until you reveal.');
+    return;
+  }
+  const at = fromLocalInput($('reveal-at').value);
+  if (!at) { showRevealError('Pick a time for the reveal.'); return; }
+  if (at.getTime() <= Date.now()) {
+    showRevealError('That time has passed. Pick a later one, or press Reveal now.');
+    return;
+  }
+  await writeReveal({ revealMode: 'timed', revealAt: Timestamp.fromDate(at) },
+    `Reveal set for ${fmtWindowDate(at)}.`);
+});
+
+$('reveal-now-btn').addEventListener('click', async () => {
+  const hidden = photoDocs.filter((p) => p.status === 'hidden').length;
+  const visible = photoDocs.length - hidden;
+  const ok = await confirmAction({
+    title: 'Reveal the photos now?',
+    body: `The wall counts down from ten, then shows ${visible} photo${visible === 1 ? '' : 's'}`
+      + `${hidden ? `; ${hidden} hidden one${hidden === 1 ? '' : 's'} stay out` : ''}. `
+      + 'Open the live wall on the big screen first.',
+    confirmLabel: 'Reveal now',
+  });
+  if (!ok) return;
+  await writeReveal({ revealMode: 'timed', revealAt: Timestamp.fromMillis(Date.now() + REVEAL_COUNT_IN_MS) },
+    'Counting down on the wall.');
+});
 
 $('release-btn').addEventListener('click', async () => {
   if (!eventConfig || eventConfig.galleryReleased === true) return;
@@ -928,12 +1087,14 @@ $('live-btn').addEventListener('click', () => {
     toast('The event link is not set up yet.', 'bad');
     return;
   }
-  if (visiblePhotos().length === 0) {
+  // A held wall is worth opening before the first photo: it shows the QR code (ADMIN-013).
+  if (visiblePhotos().length === 0 && !revealState(eventConfig).held) {
     toast('No visible photos to show yet.');
     return;
   }
   liveWall = openSlideshow({
     photos$: liveFeed,
+    reveal$: revealFeed,
     imageUrlFor: thumbUrl,
     config: eventConfig,
     qr: { url: cameraUrl(), label: 'Scan to take photos' },
@@ -1009,6 +1170,7 @@ function startSubscriptions() {
 
   unsubs.push(onSnapshot(doc(db, 'config', 'event'), (snap) => {
     eventConfig = snap.exists() ? snap.data() : null;
+    notifyReveal(); // the couple may have changed it from another phone
     if (!snap.exists()) toast('Event config is missing.', 'bad');
     renderControls();
   }, (error) => reportError('Lost the event config feed', error)));

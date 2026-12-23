@@ -18,6 +18,7 @@ const crypto = require('node:crypto');
 const {
   DEFAULT_STOCK_ID, dateStampText, developBuffer, needsDevelop, resolveStockId, stockRecipe,
 } = require('./develop.js');
+const { NotDemoError, resetDemoEvent, maybeNightlyReset } = require('./demo.js');
 
 initializeApp();
 const db = getFirestore();
@@ -616,6 +617,10 @@ exports.reconcileUploads = onSchedule(
   async () => {
     await sweepUploads();
     await sweepDevelops();
+    // DEMO-002: no-op unless this project is a demo and it is the small hours.
+    await maybeNightlyReset().catch((err) => {
+      logger.error('nightly demo reset failed', { err: String(err) });
+    });
   }
 );
 
@@ -694,6 +699,29 @@ exports.redevelopAll = onCall(
   }
 );
 
+/**
+ * DEMO-001: owner-only "Start a new demo". Refuses on any project whose server-only
+ * `config/private.demo` is not true, so it can never empty a real event (CONTRACTS §13).
+ */
+exports.resetDemo = onCall(
+  { region: REGION, memory: '512MiB', timeoutSeconds: 300 },
+  async (request) => {
+    const token = (request.auth && request.auth.token) || {};
+    if (token.admin !== true || token.owner !== true) {
+      throw new HttpsError('permission-denied', 'Owner only.');
+    }
+    try {
+      return await resetDemoEvent({ reason: 'owner' });
+    } catch (err) {
+      if (err instanceof NotDemoError) throw new HttpsError('failed-precondition', err.message);
+      throw err;
+    }
+  }
+);
+
+/** Which demo session a gallery unlock belongs to; 0 for every real event. */
+const demoEpochOf = (cfg) => Number(cfg && cfg.demoEpoch) || 0;
+
 const PIN_WINDOW_MS = 15 * 60 * 1000;
 const PIN_MAX_FAILS = 5;
 
@@ -764,7 +792,12 @@ exports.verifyGalleryPin = onCall({ region: REGION }, async (request) => {
   const auth = getAuth();
   try {
     const user = await auth.getUser(uid);
-    await auth.setCustomUserClaims(uid, { ...(user.customClaims || {}), gallery: true });
+    await auth.setCustomUserClaims(uid, {
+      ...(user.customClaims || {}),
+      gallery: true,
+      // Demo projects only: a reset bumps the epoch, which voids earlier unlocks.
+      ...(demoEpochOf(cfgSnap.data()) ? { galleryEpoch: demoEpochOf(cfgSnap.data()) } : {}),
+    });
   } catch (err) {
     logger.error('failed to set gallery claim', { uid, err: String(err) });
     throw new HttpsError('internal', 'Could not unlock the gallery. Please try again.');
@@ -985,6 +1018,9 @@ exports.exportGalleryZip = onCall(
     const cfgSnap = await db.doc('config/event').get();
     if (!cfgSnap.exists || cfgSnap.data().galleryReleased !== true) {
       throw new HttpsError('failed-precondition', 'The gallery is not open yet.');
+    }
+    if (token.admin !== true && (Number(token.galleryEpoch) || 0) !== demoEpochOf(cfgSnap.data())) {
+      throw new HttpsError('permission-denied', 'Gallery access required.');
     }
 
     // Visible only — never hidden, and no caller-supplied switch that could change it.

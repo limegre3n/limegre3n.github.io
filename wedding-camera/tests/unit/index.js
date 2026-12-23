@@ -9,3 +9,4 @@
 import './lens.test.mjs';
 import './grain.test.mjs';
 import './brief.test.mjs';
+import './reveal.test.mjs';

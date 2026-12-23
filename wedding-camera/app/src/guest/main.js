@@ -1164,6 +1164,12 @@ function watchDevice() {
   globalThis.addEventListener('pagehide', unsub, { once: true });
 }
 
+/** Only ever runs on a demo project: leftover film must not leak into the next demo. */
+async function restartForNewDemo() {
+  try { await queue.clearAll(); } catch (err) { console.warn('queue-clear-failed', err); }
+  globalThis.location.reload();
+}
+
 /* ------------------------------------------------------------------ boot */
 
 async function boot() {
@@ -1223,6 +1229,11 @@ async function boot() {
   // Live re-evaluation of window/pause (GUEST-004/005, CONTRACTS §7).
   onSnapshot(cfgRef, (snap) => {
     if (!snap.exists()) return;
+    // DEMO-003: the owner started a new demo, so this phone is a new guest again.
+    if ((snap.data().demoEpoch || 0) !== (state.cfg.demoEpoch || 0)) {
+      restartForNewDemo();
+      return;
+    }
     state.cfg = snap.data();
     paint();
     route();

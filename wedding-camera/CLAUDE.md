@@ -3,7 +3,7 @@
 Read this first. It records how this project is run so a fresh session does not re-derive it.
 
 ## What this is
-A guest "QR disposable camera" web app for events (weddings first). Guests scan a QR, shoot ten frames in the browser with no preview, photos queue offline and upload; the server develops a film look + 90s date stamp; the host moderates and releases a PIN gallery; slideshow/TV mode; admin page. **One Firebase project per event.** Live first event: project `wedding-disposal-camera`, region `asia-southeast1`. Business plan and market deck live in the owner's Artifact ("Ten Frames Go-to-Market") and in `studio/marketing/research/gtm-deck.html`. **The brand name is still open** ("Ten Frames" was only a working title); the Marketing Agent proposes, the owner decides.
+A guest "QR disposable camera" web app for events (weddings first). Guests scan a QR, shoot ten frames in the browser with no preview, photos queue offline and upload; the server develops a film look + 90s date stamp; the host moderates and releases a PIN gallery; slideshow/TV mode; admin page. **One Firebase project per event.** Live first event: project `wedding-disposal-camera`, region `asia-southeast1`. Business plan and market deck live in the owner's Artifact ("Ten Frames Go-to-Market") and in `studio/marketing/research/gtm-deck.html`. **The brand is Roll Call**, chosen by the owner on 23 Dec 2026 with its logo (words with a coil as the O; the coil alone as the icon). Nothing is registered. Brand guide, logo files and booklet are on branch `studio/marketing` (PR #2).
 
 ## Studio agents (how the business runs itself)
 - `studio/POLICY.md` is the contract: agents propose with cost scoping, the owner approves anything with cost, price, brand, public exposure or client contact. Plain files in the repo are the system of record; Artifacts are convenience views only.
@@ -28,6 +28,7 @@ npm run preflight        # tooling/login/billing checks; writes ops/defaults.jso
 npm run new-event -- --brief events/<id>/brief.json   # or type /new-event in Claude Code
 npm run update-event -- --id <id>
 npm run retire-event -- --id <id> --i-have-the-zip
+npm run demo-photos -- --id <demo id> --folder <photos>   # starter photos, demo project only
 ```
 One-time sign-ins on a PC: `gcloud auth login`, `gcloud auth application-default login`, `npx firebase login`.
 Shell note: PowerShell sets variables with `$env:NAME="value"`; Command Prompt with `set NAME=value`. The scripts themselves are shell-agnostic (no bash-isms).
@@ -40,12 +41,16 @@ Shell note: PowerShell sets variables with `$env:NAME="value"`; Command Prompt w
 - Do not run `npm audit fix --force` or upgrade `firebase-tools` across a major version without re-running the emulator suite: v15 broke the emulator's storage trigger (verified in this project).
 - Do not run `firebase init` (overwrites firebase.json). Do not change `.firebaserc` by hand for client events; the Event Kit passes `--project`.
 - Never commit `events/`, `ops/defaults.json`, `sa.json`, or any file with a PIN/password. Never paste PINs or passwords into chat, issues or screenshots.
+- **The GitHub repository is public.** Never commit event photos, PDFs that contain them, or anything confidential.
+- Never weaken the guard in `functions/demo.js` (`config/private.demo === true`). It is the only code that deletes accepted photos.
 - Do not loosen `firestore.rules` / `storage.rules` as a quick fix; the window check already fails open on bad config.
 
 ## Testing notes
 - Emulators: `npm run emulators` (project `demo-wedding`; auth 9099, firestore 8080, storage 9199, functions 5001). Seed with `scripts/seed.js`, `scripts/set-admin.js admin@test.dev testpass123 --owner` (the owner claim is what shows the Camera window card, ADMIN-012); sample photos via the populate harness in the session scratch files.
 - Suites: `node --test tests/unit/`, `node --test tests/rules/` (one known failure: the locked-gallery PIN test when the emulator is seeded released), `node tests/poc/pipeline.mjs`, Playwright `tests/e2e/*.spec.js`.
+- A frozen Storage emulator looks like a slideshow or gallery failure (requests to port 9199 time out). It freezes after roughly 40 to 160 rule-checked photo reads whatever the rules say (measured 23 Dec 2026), and at once if `storage.rules` is edited mid-run. Restart, re-seed, and give each suite a fresh emulator.
 - The Storage emulator's rules runtime **wedges after heavy load** (server ZIP builds, long upload runs). Run `tests/e2e/gallery.spec.js` alone on a fresh emulator; the Download-all test is deliberately last.
+- `tests/e2e/zz-demo.spec.js` rehearses a whole demo meeting and **wipes the emulator's album**: run it last, re-seed after.
 - Phones: zoom lens mapping is heuristic; the camera page's `?diag=1` sheet is the way to collect device data.
 
 ## Docs

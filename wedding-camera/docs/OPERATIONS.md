@@ -163,6 +163,33 @@ edit `events/<id>/brief.json` and run `npm run new-event -- --brief events/<id>/
 (changing the PIN: set `"pin"` in the brief; `paused`/`galleryReleased` are preserved),
 then `--only kit` to refresh the handover files.
 
+If it stops, read the lines it prints: the real error now comes first. It only waits and
+retries when Google says a new project is still being set up. Anything else needs a fix.
+
+## 5a. The demo event
+
+One project, reused for every couple. The QR code never changes, so print it once.
+
+**Set it up (once).** Run `/new-event` and say it is the demo, or put these in the brief:
+`"demo": true`, `"coupleNames": "Alex & Sam"`, `"eventDateText": "Demo"`, an opening time of
+today and a closing time of tomorrow. It gives 3 photos per phone and a consent line that
+says it is a demo. Then add starter photos, with the camera open:
+```
+npm run demo-photos -- --id <demo project id> --folder "C:\path\to\photos"
+```
+Ask permission first: from the hosts, and from the photographer if a professional took them.
+Keep that folder outside this repository, which is public.
+
+**A meeting (about 5 minutes).**
+1. Admin page → Camera window → **Open now**.
+2. On the laptop or TV: admin page → **Live wall**. It shows "The photos are developing".
+3. The couple scan the QR code and take 3 photos each.
+4. On your phone: admin page → **Reveal now**. The wall counts down and plays.
+5. **Release gallery**, then let them open it with the PIN.
+6. When they leave: **Start a new demo**, then Camera window → **Close now**.
+
+If you forget step 6, it wipes itself at about 4 am. The camera stays open until its closing time.
+
 ## 6. Quotas
 
 - **Projects per account:** usually ~10–30 by default. Preflight warns at 10. Retired

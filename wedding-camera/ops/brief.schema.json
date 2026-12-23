@@ -37,6 +37,12 @@
       "maxLength": 60,
       "default": null
     },
+    "demo": {
+      "title": "Demo event",
+      "description": "True only for the standing demo project shown to prospective couples: 3 snaps per phone, a Start a new demo button, and an automatic wipe every night. Never for a real event.",
+      "type": "boolean",
+      "default": false
+    },
     "coupleNames": {
       "title": "Couple names",
       "description": "Shown at the top of the guest camera and gallery, e.g. \"Alex & Sam\".",
@@ -69,6 +75,16 @@
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}$",
       "default": ""
+    },
+    "revealAt": {
+      "title": "Reveal on the big screen",
+      "description": "When the live wall starts showing the photos, as \"YYYY-MM-DD HH:MM\" in the event time zone. About 30 minutes before the party ends works well. Empty: photos show as they arrive. The host can change this at any time from the admin page.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}$",
+      "default": null
     },
     "timeZone": {
       "title": "Event time zone",

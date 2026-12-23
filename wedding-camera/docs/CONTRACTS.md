@@ -60,6 +60,9 @@ All timestamps are Firestore `Timestamp`. Collection names are literal.
   paused: boolean,
   defaultSnaps: number,         // 10
   galleryReleased: boolean,
+  revealMode?: 'live'|'timed'|'later',  // ADMIN-013; absent = 'live'. Decides when the live wall plays
+  revealAt?: Timestamp|null,    // 'timed' only; without it a timed wall keeps waiting
+  demo?: true, demoEpoch?: number,      // demo projects only (§13); never client-writable
   dateStamp: boolean,           // default true — burn the 90s date stamp into developed copies (§11)
   theme: {
     welcomeText: string, consentText: string,
@@ -498,3 +501,16 @@ strips EXIF) → recipe → grain → vignette → stamp → JPEG **quality 88**
 
 Interface between ① and ②: ① calls `queue.enqueue(blob, capturedAt)` and subscribes to
 `queue.on('change', ({pending, confirmedDelta, rejection}) => …)`; ② owns everything below.
+
+## 13. Demo events
+
+- **The guard is `config/private.demo === true`** (boolean, server-only). `config/event.demo` only shows the button.
+  Both are written by the Event Kit from `"demo": true`, and only when the project has no `config/private` yet or is already a demo.
+- `resetDemo` — callable `{}` → `{ guests, photos, samples }`. Needs `admin` + `owner` claims (`permission-denied`);
+  refuses a real event with `failed-precondition` before touching anything (`functions/demo.js`).
+  Order matters: lock and bump `demoEpoch` → devices (late uploads are then refused as `invalid`) → photos, results, audit,
+  attempts → files → counter.
+- `demoEpoch` voids earlier gallery unlocks. `verifyGalleryPin` copies it into the `galleryEpoch` claim, and
+  `firestore.rules`, `storage.rules`, `exportGalleryZip` and the gallery page compare the two. Both are absent (0) on real events.
+- The nightly wipe rides on `reconcileUploads` (04:00–04:59 in `config/private.timeZone`, at least 20 h apart), so a demo needs no extra scheduled job.
+- Starter photos belong to the device `demo-sample-guests`; anything whose `deviceUid` starts with `demo-sample-` survives.

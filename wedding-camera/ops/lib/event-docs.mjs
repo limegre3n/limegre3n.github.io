@@ -88,7 +88,27 @@ export function buildEventDocs(brief, { salt, existing = {} } = {}) {
       colors: { bg: theme.colors.bg, accent: theme.colors.accent, text: theme.colors.text },
     },
   };
+  // ADMIN-013: once the host has chosen when to reveal, a re-run never overrides it.
+  if (existingEvent.revealMode) {
+    event.revealMode = existingEvent.revealMode;
+    event.revealAt = existingEvent.revealAt ?? null;
+  } else if (brief.revealAt) {
+    event.revealMode = 'timed';
+    event.revealAt = toDate(brief.revealAt, 'revealAt');
+  } else if (brief.demo === true) {
+    event.revealMode = 'later'; // a demo always starts with the wall waiting
+    event.revealAt = null;
+  }
+  // CONTRACTS §13. The public flag only shows the button; config/private is the guard.
+  // An existing real event can never be turned into a wipeable demo by a re-run.
+  const demo = brief.demo === true && (!existing.priv || existingPriv.demo === true);
+  if (demo) {
+    event.demo = true;
+    event.demoEpoch = existingEvent.demoEpoch || 1;
+  }
   const priv = {
+    ...(demo ? { demo: true, timeZone: brief.timeZone } : {}),
+    ...(demo && existingPriv.demoResetAt ? { demoResetAt: existingPriv.demoResetAt } : {}),
     eventCap: brief.eventCap,
     ...resolvePin(brief, salt, existingPriv),
     deleteBy: toDate(brief.deleteBy, 'deleteBy'),

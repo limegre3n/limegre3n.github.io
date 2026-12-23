@@ -15,6 +15,7 @@
  *    so the gallery reuses its signed-URL cache and the admin its own
  */
 import QRCode from 'qrcode';
+import { fmtCountdown } from './reveal.js';
 import './slideshow.css';
 
 /* ── tuning ───────────────────────────────────────────────────────── */
@@ -148,11 +149,15 @@ let active = null;
  * @param {{url: string, label: string, pin?: string}} options.qr  corner card.
  * @param {'gallery'|'admin'} [options.variant]
  * @param {number}  [options.intervalMs]  overrides the 7s hold.
+ * @param {(cb: (state: {held: boolean, at: number|null}) => void) => (() => void)} [options.reveal$]
+ *        ADMIN-013: while `held`, no photo is fetched or shown — the room sees a
+ *        holding screen with a big QR code and, when `at` is set, a countdown.
+ *        Same contract as photos$: calls back at once and on every change.
  * @param {() => void} [options.onClose]
  */
 export function openSlideshow(options) {
   const {
-    photos$, imageUrlFor, qr, variant = 'gallery', onClose,
+    photos$, imageUrlFor, qr, variant = 'gallery', onClose, reveal$, config,
   } = options || {};
   if (typeof photos$ !== 'function' || typeof imageUrlFor !== 'function') {
     throw new Error('openSlideshow needs photos$ and imageUrlFor');
@@ -178,6 +183,9 @@ export function openSlideshow(options) {
   let controlsTimer = null;
   let wakeLock = null;
   let wentFullscreen = false;
+  let held = false;             // ADMIN-013: the reveal has not happened yet
+  let holdUntil = null;         // epoch ms, or null when nobody set a time
+  let holdTimer = null;
   const preloaded = new Set();
   const inerted = [];
   const lastFocused = document.activeElement;
@@ -246,7 +254,20 @@ export function openSlideshow(options) {
   exitBtn.appendChild(el('span', null, 'Exit'));
   controls.append(prevBtn, playBtn, nextBtn, shuffleBtn, qrBtn, counter, exitBtn);
 
-  root.append(stage, scrim, meta, note, card, controls);
+  /* holding screen (ADMIN-013) — the corner card moves into it, enlarged */
+  const hold = el('div', 'tv-hold');
+  hold.hidden = true;
+  const holdWords = el('div', 'tv-hold-words');
+  const holdNames = el('p', 'tv-hold-names', (config && config.coupleNames) || '');
+  holdNames.hidden = !holdNames.textContent;
+  const holdTitle = el('p', 'tv-hold-title');
+  const holdClock = el('p', 'tv-hold-clock');
+  holdClock.setAttribute('role', 'timer');
+  const holdCount = el('p', 'tv-hold-count');
+  holdWords.append(holdNames, holdTitle, holdClock, holdCount);
+  hold.appendChild(holdWords);
+
+  root.append(stage, scrim, meta, note, hold, card, controls);
 
   /* ── ordering ───────────────────────────────────────────────────── */
   function indexOfCurrent() {
@@ -296,6 +317,8 @@ export function openSlideshow(options) {
     chrono = sorted.map((p) => p.uuid);
     const previousAt = indexOfCurrent();
     order = shuffled ? mergeShuffled(order) : chrono.slice();
+    paintHoldCount();
+    if (held) return; // nothing is fetched, let alone shown, before the reveal
 
     if (order.length === 0) {
       token += 1;
@@ -315,6 +338,58 @@ export function openSlideshow(options) {
     updateCounter();
     // The frame after this one may be new: warm it up.
     preloadAhead();
+  }
+
+  /* ── the reveal (ADMIN-013) ─────────────────────────────────────── */
+  function paintHoldCount() {
+    const n = order.length;
+    holdCount.textContent = n === 0 ? 'Be the first to take a photo'
+      : `${n} photo${n === 1 ? '' : 's'} waiting to be seen`;
+  }
+
+  function tickHold() {
+    clearTimeout(holdTimer);
+    if (closed || !held) return;
+    if (holdUntil === null) {
+      holdTitle.textContent = 'The photos are developing';
+      holdClock.hidden = true;
+      return;
+    }
+    const left = holdUntil - Date.now();
+    if (left <= 0) { setHeld(false, null); return; }
+    holdTitle.textContent = left <= 60 * 1000 ? 'Here they come' : 'See your photos in';
+    holdClock.hidden = false;
+    holdClock.textContent = fmtCountdown(left);
+    hold.dataset.final = String(left <= 10 * 1000);
+    holdTimer = setTimeout(tickHold, (left % 1000) || 1000);
+  }
+
+  function setHeld(next, at) {
+    const was = held;
+    held = next;
+    holdUntil = next ? at : null;
+    root.dataset.held = String(held);
+    hold.hidden = !held;
+    for (const btn of [prevBtn, playBtn, nextBtn, shuffleBtn, counter]) btn.hidden = held;
+    if (held) {
+      token += 1; // drop a frame that was still loading
+      stopAdvance();
+      currentUuid = null;
+      note.hidden = true;
+      for (const layer of layers) {
+        layer.root.classList.remove('is-on');
+        layer.img.removeAttribute('src');
+        layer.blur.style.backgroundImage = '';
+      }
+      captionNode.textContent = '';
+      byNode.textContent = '';
+      paintHoldCount();
+      tickHold();
+    } else {
+      clearTimeout(holdTimer);
+      if (was) applyPhotos([...byUuid.values()]); // roll the album from the first frame
+    }
+    if (was !== held) drawQr();
   }
 
   /* ── frames ─────────────────────────────────────────────────────── */
@@ -351,6 +426,7 @@ export function openSlideshow(options) {
   }
 
   function preloadAhead() {
+    if (held) return;
     const at = indexOfCurrent();
     if (at < 0) return;
     for (let step = 1; step <= PRELOAD_AHEAD; step += 1) {
@@ -397,7 +473,7 @@ export function openSlideshow(options) {
   }
 
   function go(delta) {
-    if (order.length === 0) return;
+    if (held || order.length === 0) return;
     const at = indexOfCurrent();
     const from = at < 0 ? 0 : at;
     const next = (from + delta + order.length) % order.length;
@@ -411,7 +487,7 @@ export function openSlideshow(options) {
 
   function scheduleAdvance() {
     stopAdvance();
-    if (paused || order.length < 2) return;
+    if (held || paused || order.length < 2) return;
     advanceTimer = setTimeout(() => go(1), intervalMs);
   }
 
@@ -489,6 +565,7 @@ export function openSlideshow(options) {
   /* ── QR code (qrcode → canvas, error correction M) ──────────────── */
   function qrSize() {
     const edge = Math.min(window.innerWidth || 0, window.innerHeight || 0) || 600;
+    if (held) return Math.round(Math.min(QR_MAX * 2, Math.max(QR_MIN, edge * 0.36)));
     return Math.round(Math.min(QR_MAX, Math.max(QR_MIN, edge * QR_RATIO)));
   }
 
@@ -569,6 +646,7 @@ export function openSlideshow(options) {
   }
 
   let unsubscribe = null;
+  let unsubscribeReveal = null;
 
   function close() {
     if (closed) return;
@@ -578,6 +656,8 @@ export function openSlideshow(options) {
     stopAdvance();
     clearTimeout(controlsTimer);
     clearTimeout(resizeTimer);
+    clearTimeout(holdTimer);
+    if (unsubscribeReveal) { try { unsubscribeReveal(); } catch { /* already gone */ } }
     if (unsubscribe) { try { unsubscribe(); } catch { /* already gone */ } }
     document.removeEventListener('keydown', onKeyDown, true);
     document.removeEventListener('visibilitychange', onVisibility);
@@ -613,6 +693,14 @@ export function openSlideshow(options) {
   acquireWakeLock();
   wakeControls();
 
+  // Before the photos: a held wall must never flash its first frame.
+  if (typeof reveal$ === 'function') {
+    unsubscribeReveal = reveal$((state) => {
+      if (closed) return;
+      const next = state && state.held === true;
+      if (next || held) setHeld(next, next ? state.at ?? null : null);
+    });
+  }
   unsubscribe = photos$((list) => { if (!closed) applyPhotos(list); });
 
   active = { close };

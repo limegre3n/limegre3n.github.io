@@ -147,6 +147,11 @@ button { font: inherit; color: inherit; }
 .window-fields .field input { width: 100%; min-width: 0; font-size: 1rem; }
 .zone-tag { text-transform: none; letter-spacing: 0; font-family: var(--font); }
 .window-warn { color: var(--accent); }
+/* ADMIN-013: reveal card */
+.reveal-modes { border: 0; margin: 0; padding: 0; display: grid; gap: 0.15rem; min-width: 0; }
+.reveal-modes .opt { min-height: 44px; }
+#reveal-card .field input { width: 100%; min-width: 0; font-size: 1rem; }
+.reveal-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
 .window-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .window-actions .btn { padding-left: 0.5rem; padding-right: 0.5rem; }
 @media (min-width: 520px) {

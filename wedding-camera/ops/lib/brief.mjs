@@ -46,6 +46,10 @@ export const BRIEF_DEFAULTS = Object.freeze({
   }),
 });
 
+/** A demo (`"demo": true`) hands out three frames and says what happens to them. */
+export const DEMO_SNAPS = 3;
+export const DEMO_CONSENT = 'This is a demo. Photos you take appear on the demo screen and gallery, and are deleted after the demo.';
+
 /**
  * Read and JSON-parse a brief file.
  * @param {string} path
@@ -234,7 +238,9 @@ function applyDefaults(raw, defaults) {
     timeZone: pick(raw.timeZone, defaults.timeZone, BRIEF_DEFAULTS.timeZone),
     region: pick(raw.region, defaults.region, BRIEF_DEFAULTS.region),
     billingAccount: pick(raw.billingAccount, defaults.billingAccount),
-    defaultSnaps: pick(raw.defaultSnaps, BRIEF_DEFAULTS.defaultSnaps),
+    demo: pick(raw.demo, false),
+    revealAt: pick(raw.revealAt, null),
+    defaultSnaps: pick(raw.defaultSnaps, raw.demo === true ? DEMO_SNAPS : BRIEF_DEFAULTS.defaultSnaps),
     eventCap: pick(raw.eventCap, BRIEF_DEFAULTS.eventCap),
     dateStamp: pick(raw.dateStamp, BRIEF_DEFAULTS.dateStamp),
     retentionDays: pick(raw.retentionDays, BRIEF_DEFAULTS.retentionDays),
@@ -243,7 +249,7 @@ function applyDefaults(raw, defaults) {
     theme: {
       ...theme,
       welcomeText: pick(theme.welcomeText, T.welcomeText),
-      consentText: pick(theme.consentText, T.consentText),
+      consentText: pick(theme.consentText, raw.demo === true ? DEMO_CONSENT : T.consentText),
       font: pick(theme.font, T.font),
       monogramText: pick(theme.monogramText, T.monogramText),
       heroImagePath: pick(theme.heroImagePath, T.heroImagePath),
@@ -308,6 +314,15 @@ function resolveWindow(errors, b) {
   return { startAt, endAt, zone };
 }
 
+/** ADMIN-013: optional wall-clock reveal time; null leaves the live wall as it always was. */
+function resolveReveal(errors, b, startAt, zone) {
+  if (b.revealAt === null || b.revealAt === '') return null;
+  const d = parseZonedDateTime(b.revealAt, zone);
+  if (!d) errors.push('revealAt must be null or look like "2026-12-12 21:30" (event-local time)');
+  else if (startAt && d <= startAt) errors.push('revealAt must be after startAt');
+  return d;
+}
+
 /** Fill id/slug/pin when absent, validating the ones that were supplied. */
 function resolveIdentity(errors, b, startAt, zone) {
   let { id, slug, pin } = b;
@@ -348,6 +363,8 @@ export function validateBrief(brief, defaults = {}) {
   checkIntRange(errors, 'eventCap', b.eventCap, 10, Infinity);
   checkIntRange(errors, 'retentionDays', b.retentionDays, 7, 365);
   if (typeof b.dateStamp !== 'boolean') errors.push('dateStamp must be true or false');
+  if (typeof b.demo !== 'boolean') errors.push('demo must be true or false');
+  const revealAt = resolveReveal(errors, b, startAt, zone);
   checkTheme(errors, b.theme);
   checkEmail(errors, 'admins.owner', b.admins.owner, true);
   checkEmail(errors, 'admins.client', b.admins.client, false);
@@ -368,6 +385,7 @@ export function validateBrief(brief, defaults = {}) {
     endAtLocal: endAt ? formatZonedDateTime(endAt, zone) : b.endAt,
     startAt,
     endAt,
+    revealAt,
     deleteBy,
   };
   return { ok: errors.length === 0, errors, brief: normalised };

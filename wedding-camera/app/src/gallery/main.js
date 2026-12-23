@@ -206,6 +206,7 @@ async function hasGalleryClaim(forceRefresh = false) {
     const user = auth.currentUser;
     if (!user) return false;
     const token = await user.getIdTokenResult(forceRefresh);
+    unlockedEpoch = Number(token.claims?.galleryEpoch) || 0;
     return token.claims && token.claims.gallery === true;
   } catch (error) {
     console.error('claim check failed', error);
@@ -216,6 +217,7 @@ async function hasGalleryClaim(forceRefresh = false) {
 /* ── state ────────────────────────────────────────────────────────── */
 let config = null;
 let unlocked = false;
+let unlockedEpoch = 0;        // demo projects only: which demo the unlock belongs to
 let wallUnsub = null;
 let photos = [];              // every visible frame in the album (live)
 let shown = [];               // the frames the wall is showing (chip filter applied)
@@ -1345,6 +1347,11 @@ function evaluate() {
     closeDetail();
     setState('locked');
     return;
+  }
+  // CONTRACTS §13: an unlock from before a demo reset opens nothing. 0 === 0 otherwise.
+  if (unlocked && unlockedEpoch !== (config.demoEpoch || 0)) {
+    unlocked = false;
+    stopWall();
   }
   if (unlocked) {
     if (app.dataset.state !== 'wall') openGallery();

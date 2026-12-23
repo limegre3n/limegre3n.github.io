@@ -272,6 +272,11 @@ class UploadQueue extends EventTarget {
     }
   }
 
+  /** Demo projects only (DEMO-003): drop every waiting photo before a fresh start. */
+  async clearAll() {
+    for (const uuid of [...this.items.keys()]) await this.remove(uuid);
+  }
+
   pumpAll(immediate = false) {
     for (const item of [...this.items.values()]) {
       if (item.state !== 'queued') continue;

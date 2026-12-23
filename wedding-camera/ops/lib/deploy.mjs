@@ -8,8 +8,27 @@ import { ROOT, logLine, run, sleep } from './exec.mjs';
 /** Region the client falls back to when VITE_FB_FUNCTIONS_REGION is unset (app/src/lib/firebase.js). */
 export const CLIENT_DEFAULT_REGION = 'asia-southeast1';
 
-/** Failures worth waiting out on a brand-new project (IAM/Eventarc propagation). */
-export const RETRYABLE_DEPLOY = /eventarc|service agent|permission|propagat/i;
+/**
+ * Failures worth waiting out on a brand-new project: Google's own "give it a few
+ * minutes" messages. Deliberately whole phrases — every deploy, good or bad, prints
+ * "ensuring required API eventarc.googleapis.com is enabled", so matching the bare word
+ * made a permanent error look like a slow one and hid it for six minutes.
+ */
+export const RETRYABLE_DEPLOY = new RegExp([
+  'using the Eventarc Service Agent',
+  'permissions are propagated',
+  'first time using 2nd gen functions',
+  'retry the deployment in a few minutes',
+  'service (?:agent|account|identity)\\b.{0,120}\\bdoes not exist',
+].join('|'), 'i');
+
+/** The lines a person needs to see from a failed deploy, errors first. */
+export function deployReason(result, max = 12) {
+  const lines = `${result.stderr || ''}\n${result.stdout || ''}`.split(/\r?\n/)
+    .map((l) => l.trim()).filter(Boolean);
+  const errors = [...new Set(lines.filter((l) => /\berror\b|failed|denied|not found|unable to|invalid/i.test(l)))];
+  return (errors.length ? errors : lines).slice(-max);
+}
 
 /**
  * The REGION constant hard-coded in functions/index.js (where every function deploys).
@@ -98,7 +117,7 @@ export function buildApp(env, { dryRun = false, log } = {}) {
  * once so hosting is released even if the first full deploy stopped at functions.
  * @param {string} projectId
  * @param {{ dryRun?: boolean, log?: (l: string) => void, waitMs?: number, retries?: number,
- *   onRetry?: (attempt: number, waitMs: number) => void }} [opts]
+ *   onRetry?: (attempt: number, waitMs: number, reason: string) => void }} [opts]
  * @returns {Promise<{ attempts: number }>}
  */
 export async function deployWithRetry(projectId, { dryRun = false, log, waitMs = 120000, retries = 3, onRetry } = {}) {
@@ -109,7 +128,7 @@ export async function deployWithRetry(projectId, { dryRun = false, log, waitMs =
   if (!RETRYABLE_DEPLOY.test(output)) throw deployError(first);
   let last = first;
   for (let attempt = 1; attempt <= retries; attempt += 1) {
-    if (onRetry) onRetry(attempt, waitMs);
+    if (onRetry) onRetry(attempt, waitMs, deployReason(last, 1)[0] || '');
     logLine(`deploy: propagation failure, waiting ${waitMs / 1000}s before retry ${attempt}/${retries}`);
     await sleep(waitMs);
     last = await run('firebase', [...base, '--only', 'functions'], { log, allowFail: true });
@@ -123,8 +142,8 @@ export async function deployWithRetry(projectId, { dryRun = false, log, waitMs =
 }
 
 function deployError(result) {
-  const tail = `${result.stderr || ''}\n${result.stdout || ''}`.trim().split(/\r?\n/).filter(Boolean).slice(-12).join('\n');
-  const err = new Error(`firebase deploy failed (exit ${result.code}):\n${tail}`);
+  const err = new Error(`firebase deploy failed (exit ${result.code}):\n${deployReason(result).join('\n')}`);
+  err.retryable = RETRYABLE_DEPLOY.test(`${result.stdout}\n${result.stderr}`);
   err.result = result;
   return err;
 }
