@@ -1,0 +1,634 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ten Frames Go-to-Market</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#161b1a; --ink-2:#545b59; --ink-3:#7d8582; --rule:#d9dcd6; --rule-2:#e9ebe6;
+  --accent:#0f6e66; --accent-ink:#ffffff; --accent-soft:#dcecea; --amber:#b8761e; --amber-soft:#f4e6d0;
+  --good:#1f7a3a; --warn:#b8761e; --bad:#b3372f;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --heat0:#f2f3ef; --heat5:#0f6e66;
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141817; --card:#1b201e; --ink:#eceeea; --ink-2:#a9b0ac; --ink-3:#7f8884; --rule:#2b322f; --rule-2:#232927;
+    --accent:#3fb3a8; --accent-ink:#0f1a18; --accent-soft:#1d3a37; --amber:#e0a052; --amber-soft:#3a2d1a;
+    --good:#4fbf6e; --warn:#e0a052; --bad:#e26f66;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --heat0:#1f2523; --heat5:#3fb3a8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141817; --card:#1b201e; --ink:#eceeea; --ink-2:#a9b0ac; --ink-3:#7f8884; --rule:#2b322f; --rule-2:#232927;
+  --accent:#3fb3a8; --accent-ink:#0f1a18; --accent-soft:#1d3a37; --amber:#e0a052; --amber-soft:#3a2d1a;
+  --good:#4fbf6e; --warn:#e0a052; --bad:#e26f66;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --heat0:#1f2523; --heat5:#3fb3a8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:0 80px}
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1120px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar .brand{font-family:var(--font-display);font-size:1.05rem;font-weight:600;letter-spacing:.01em}
+.bar .brand small{font-family:var(--font-mono);font-weight:400;color:var(--ink-3);font-size:.72rem;margin-left:8px}
+.bar .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2)}
+.bar .prog .track{width:140px;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar .prog .fill{height:100%;width:0;background:var(--accent)}
+.bar button{font:inherit;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:4px 9px;cursor:pointer}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+.bar button:focus-visible,a:focus-visible,th[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* slides */
+.slide{padding-block:56px 40px;border-bottom:1px solid var(--rule);scroll-margin-top:64px}
+.slide:last-of-type{border-bottom:0}
+.eyebrow{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.eyebrow .n{color:var(--accent);font-weight:500}
+.eyebrow .tag{border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:.68rem;color:var(--ink-2)}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:10px}
+h3{font-size:1.2rem;margin-bottom:6px}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:68ch;margin:6px 0 26px}
+p{margin:0 0 12px;max-width:72ch}
+ul{margin:0 0 12px;padding-left:1.15em}li{margin-bottom:6px}
+.cols{display:grid;gap:22px}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h3{font-size:1.05rem}
+.card.accent{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.callout{border-left:3px solid var(--accent);padding:10px 16px;background:var(--accent-soft);border-radius:0 8px 8px 0;margin:18px 0}
+.callout.amber{border-color:var(--amber);background:var(--amber-soft)}
+.note{font-size:.84rem;color:var(--ink-3)}
+.mono{font-family:var(--font-mono)}
+.num{font-variant-numeric:tabular-nums}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:8px 0 18px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.tile .v{font-family:var(--font-display);font-size:2.1rem;line-height:1;font-weight:500;color:var(--ink)}
+.tile .l{font-size:.86rem;color:var(--ink-2);margin-top:6px}
+.tile .src{font-size:.72rem;color:var(--ink-3);margin-top:8px;font-family:var(--font-mono)}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-2)}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;background:var(--paper);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat th[tabindex]{cursor:pointer;user-select:none;white-space:nowrap}
+.heat th[tabindex]:hover{color:var(--accent)}
+.heat td.h{width:34px;text-align:center;font-family:var(--font-mono);font-size:.8rem;padding:6px 4px;color:var(--ink)}
+.heat tr.ours td{font-weight:600}
+.heat td.name{white-space:nowrap}
+.cat{display:inline-block;font-family:var(--font-mono);font-size:.68rem;padding:1px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);margin-left:6px}
+/* pills */
+.pill{display:inline-block;font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2)}
+.pill.good{border-color:var(--good);color:var(--good)}.pill.warn{border-color:var(--warn);color:var(--warn)}.pill.bad{border-color:var(--bad);color:var(--bad)}
+/* charts */
+.chart{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:8px 0 14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{font-size:.8rem;color:var(--ink-3);margin-top:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2);margin:6px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.78rem;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;z-index:30;max-width:260px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0}
+.tl .m{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-3);text-align:center}
+.tl .row{display:contents}
+.tl .bar-seg{grid-column:var(--from) / span var(--len);background:var(--accent-soft);border:1px solid var(--accent);border-radius:6px;padding:6px 8px;font-size:.78rem;color:var(--ink);min-width:0}
+.tl .bar-seg.amber{background:var(--amber-soft);border-color:var(--amber)}
+.tl .bar-seg.plain{background:var(--card);border-color:var(--rule)}
+@media (max-width:700px){.tl{grid-template-columns:1fr}.tl .m{display:none}.tl .bar-seg{grid-column:1 / -1}.tl .bar-seg::before{content:attr(data-when) " · ";font-family:var(--font-mono);color:var(--ink-3)}}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.tier{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.tier.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.tier .name{font-family:var(--font-display);font-size:1.3rem}
+.tier .price{font-family:var(--font-display);font-size:2rem;margin:4px 0 2px}
+.tier .price small{font-size:.9rem;color:var(--ink-3);font-family:var(--font-body)}
+.tier ul{font-size:.88rem;padding-left:1.1em;margin-top:10px}
+.tier .who{font-size:.78rem;color:var(--ink-3);font-family:var(--font-mono)}
+/* cover */
+.cover{padding-block:70px 60px;border-bottom:1px solid var(--rule)}
+.cover .kicker{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.cover .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:.86rem;color:var(--ink-2)}
+.cover .meta b{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.frames{display:flex;gap:6px;margin-top:40px}
+.frames i{display:block;width:26px;height:20px;border:1.5px solid var(--ink-3);border-radius:2px;opacity:.5}
+.frames i:nth-child(-n+3){background:var(--accent);border-color:var(--accent);opacity:1}
+.toc{columns:2;column-gap:32px;font-size:.92rem}
+.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--rule-2);break-inside:avoid}
+.toc a span{font-family:var(--font-mono);color:var(--accent);margin-right:10px;font-size:.78rem}
+@media (max-width:640px){.toc{columns:1}}
+.moat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.moat .card b{display:block;font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.9rem}
+.kv b{font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:500;padding-top:3px}
+.q{background:var(--card);border:1px dashed var(--rule);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.q b{color:var(--accent);font-family:var(--font-mono);font-size:.74rem;margin-right:8px}
+.src-list{font-size:.82rem;color:var(--ink-2);columns:2;column-gap:28px}
+.src-list li{break-inside:avoid}
+@media (max-width:700px){.src-list{columns:1}}
+a{color:var(--accent)}
+@media print{.bar{display:none}.slide{break-before:page;border:0}.cover{break-after:page}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar"><div class="bar-in">
+  <div class="brand">Ten Frames <small>working title · GTM plan · Sep 2026</small></div>
+  <div class="prog"><span id="pn">01 / 22</span><div class="track"><div class="fill" id="pf"></div></div><button id="prev" type="button" aria-label="Previous section">←</button><button id="next" type="button" aria-label="Next section">→</button></div>
+</div></div>
+
+<div class="wrap">
+
+<section class="cover" id="s0">
+  <div class="kicker">Market landscape · Differentiation · Go-to-market</div>
+  <h1>Every guest a photographer.<br>Developed after the night.</h1>
+  <p class="lede">A plan to turn the wedding disposable-camera app into a Singapore events brand, built for a 2–4 events-a-month start and a defensible position that a weekend clone cannot copy.</p>
+  <div class="meta">
+    <div><b>Prepared for</b>Owner, Ten Frames (working title)</div>
+    <div><b>Date</b>20 September 2026</div>
+    <div><b>Basis</b>18 competitors scored · 30+ price points · SG demand data · 200+ cited sources</div>
+    <div><b>Status</b>Draft for brainstorming</div>
+  </div>
+  <div class="frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="slide" id="s1">
+  <div class="eyebrow"><span class="n">01</span> Contents</div>
+  <div class="toc" id="toc"></div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="eyebrow"><span class="n">02</span> Executive summary</div>
+  <h2>Sell the night, not the app</h2>
+  <p class="lede">The software band is crowded at SGD 44–126 a wedding and anchored by US apps. The Singapore market already pays SGD 500–900 for a staffed photo booth. Nothing sells between those two prices. That gap is the business.</p>
+  <div class="cols cols-2">
+    <div class="card"><h3>What the research says</h3><ul>
+      <li><b>No Singapore-based QR disposable-camera product exists.</b> The only SG-native software rival is a live wall (Merry Live, SGD 428+). The disposable mechanic is unoccupied locally.</li>
+      <li><b>Offline resilience is claimed by nobody</b> in 18 competitors. Hotel ballrooms with congested Wi-Fi are exactly where it matters.</li>
+      <li><b>Moderate-then-reveal, PIN access, EXIF stripping and the 90s date stamp</b> are each unclaimed as named features. Privacy is an empty lane.</li>
+      <li><b>Price anchors:</b> USD 49 (SGD 62) for guest-photo apps, USD 34.99 (SGD 44) for disposable apps, SGD 500–900 for on-site booths. The band SGD 126–500 is empty.</li>
+      <li><b>Demand is not the constraint.</b> 24,688 marriages in 2025; 2–4 events a month is 0.1–0.2% of them. Distribution is the constraint.</li>
+      <li><b>Corporate D&amp;D has better economics than weddings:</b> SGD 180–350 per head, a company budget, an annual repeat buyer.</li>
+    </ul></div>
+    <div class="card accent"><h3>Recommendation</h3><ul>
+      <li><b>Model:</b> service-led packages first (months 0–6), a self-serve "Party" tier from month 6. Price against the photo booth, never the app.</li>
+      <li><b>Lead segments:</b> weddings for brand and content, corporate D&amp;D for margin and repeat. Birthdays only via self-serve later.</li>
+      <li><b>Three packages:</b> Developed SGD 450 · Premiere SGD 890 · Corporate from SGD 1,400.</li>
+      <li><b>Channels:</b> short-form content + DM, reciprocal partnerships with planners, photographers and booth vendors, directory listings, corporate event managers. Carousell as a narrow lead-capture listing only. No paid search.</li>
+      <li><b>Moat:</b> reliability record, on-site presence, curation and prompts, partner distribution, a privacy pack, and a multi-event studio. The code is not the moat and never will be.</li>
+      <li><b>Year one at base pace:</b> 36 events, about SGD 24k revenue, SGD 16k profit, breakeven in month 4.</li>
+    </ul></div>
+  </div>
+  <p class="note">Verification caveat: the research environment could not open most vendor and government pages directly, so figures come from search snippets of the cited pages and are marked "partially verified" in the appendix. Re-check any figure before it goes into customer-facing material.</p>
+</section>
+
+<section class="slide" id="s3">
+  <div class="eyebrow"><span class="n">03</span> The product today</div>
+  <h2>What we built, and what is genuinely uncommon about it</h2>
+  <div class="cols cols-3">
+    <div class="card"><h3>Guest camera</h3><ul><li>Scan a QR, no app, nickname only</li><li>Ten frames, no preview, no retake</li><li>Works with no signal: photos queue on the phone and send later</li><li>True lens zoom (0.5×, 1×, 2×), six film stocks, live preview</li><li>Location and device data stripped on the phone</li></ul></div>
+    <div class="card"><h3>The reveal</h3><ul><li>Server "develops" each photo: film look + 90s orange date stamp</li><li>Host reviews and hides before anyone sees anything</li><li>PIN-protected gallery, released when the couple choose</li><li>Couple's captions, "Your film" strip, filter by guest</li><li>Download all or a selection</li></ul></div>
+    <div class="card"><h3>The room</h3><ul><li>Live wall for a venue TV with the camera QR</li><li>Post-release slideshow with gallery QR and PIN</li><li>Admin from a phone: pause, grant film, export, redevelop</li><li>Singapore-hosted, no analytics, no trackers</li><li>Wedding-tested runbook and reconciliation safety net</li></ul></div>
+  </div>
+  <div class="callout">Scored on the same 12-feature rubric as the market, the product sits at <b>44/60</b> against POV's 37 and the best SG photo booth's 32. The gaps are multi-language (0) and on-site service (1). Both are cheap to close and both matter more in Singapore than for the US incumbents.</div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="eyebrow"><span class="n">04</span> Market map</div>
+  <h2>Two axes, one empty quadrant</h2>
+  <p class="lede">Everyone is either a cheap self-serve link or a staffed physical booth. Software delivered with light on-site service, at a serviced price, has no incumbent.</p>
+  <div class="chart" id="mapChart"></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>QR / disposable apps</span><span><i style="background:var(--s2)"></i>Live wall services</span><span><i style="background:var(--s3)"></i>SG physical booths &amp; rentals</span><span><i style="background:var(--ink-3)"></i>Free baselines</span><span><i style="background:var(--accent)"></i>Ours today</span><span><i style="background:transparent;border:2px dashed var(--amber)"></i>Ours, proposed packages</span></div>
+  <p class="note">Position is judged from each vendor's published offer (see appendix). Vertical axis: how much a human does for the host, from a link to a staffed booth. Horizontal axis: how much of the value is software versus physical output.</p>
+</section>
+
+<section class="slide" id="s5">
+  <div class="eyebrow"><span class="n">05</span> Competitor scores</div>
+  <h2>Feature scores, 0–5 on twelve criteria</h2>
+  <p class="lede">Click a column heading to sort. A zero means no published evidence was found, not proven absence. Our row is scored from the code, the others from their public materials.</p>
+  <div class="tbl heat" id="heat"></div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--heat0);border:1px solid var(--rule)"></i>0</span><span><i style="background:color-mix(in srgb,var(--heat5) 40%,var(--heat0))"></i>2</span><span><i style="background:color-mix(in srgb,var(--heat5) 70%,var(--heat0))"></i>3–4</span><span><i style="background:var(--heat5)"></i>5</span></div>
+  <div class="cols cols-3" style="margin-top:14px">
+    <div class="card"><h3>Closest analogue: POV</h3><p>Same QR-to-disposable pitch, host-set shot count, delayed reveal, filters and timestamps, live screen as a paid add-on. Assume any English-searching Singapore couple finds it. We beat it on the single moderate-then-reveal gate, PIN access, offline handling and local presence.</p></div>
+    <div class="card"><h3>Architectural twin: Scene</h3><p>Guests shoot in the browser, host sets limits and reveal time, four Kodak-style looks, USD 2.99 entry. Its gaps are our feature list: no date stamp, no live wall, no per-photo moderation.</p></div>
+    <div class="card"><h3>Commercial rival in SG: Merry Live</h3><p>Live wall and guestbook, QR, no app, on-site coverage on its premium tier, from SGD 428. Lower feature overlap, but the vendor we will be quoted against at a Singapore banquet. Its price proves SG hosts pay far above app prices when the product is sold as part of the wedding.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="eyebrow"><span class="n">06</span> Pricing landscape</div>
+  <h2>What one 100-guest event costs today, in SGD</h2>
+  <p class="lede">Cheapest tier that covers 100 guests with downloads. Software clusters at SGD 44–126. Singapore on-site services cluster at SGD 500–900. Our proposed packages sit in the empty band and just above it.</p>
+  <div class="chart" id="priceChart"></div>
+  <div class="cols cols-2">
+    <div class="card"><h3>What the tier ladders monetise</h3><ul><li>Retention (6, 12, 24 months) and branding are the two levers almost everyone charges for.</li><li>The bulk ZIP download is the standard paywall trigger; free tiers rarely include it.</li><li>POV and Lense still meter by guest count and roll size, which is the disposable mechanic itself.</li><li>Live slideshow has become a standard inclusion, no longer a wedge on its own.</li></ul></div>
+    <div class="card"><h3>What Singapore pays for</h3><ul><li>Every SG booth package lists the same six things: setup, an attendant for the duration, unlimited prints, props, a branded template, a gallery.</li><li>The attendant and the prints carry the SGD 500–900. Software supplies only the gallery and the template.</li><li>Roving Polaroid at SGD 300 for 90 minutes is the cheapest serviced product found: the realistic floor for anything sold as a service.</li><li>A 100-guest, 10-shot event on instax film costs about SGD 1,290 in film alone.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="eyebrow"><span class="n">07</span> Demand in Singapore</div>
+  <h2>Small share needed, strong seasonality</h2>
+  <div class="tiles">
+    <div class="tile"><div class="v num">24,688</div><div class="l">marriages registered in 2025, down 6.2% on 2024</div><div class="src">SingStat 2025 (via AsiaOne)</div></div>
+    <div class="tile"><div class="v num">0.1–0.2%</div><div class="l">share of annual marriages needed for 24–48 events a year</div><div class="src">derived</div></div>
+    <div class="tile"><div class="v num">SGD 3.5–5k</div><div class="l">typical photo + video spend within a SGD 40–55k wedding, plus SGD 500–900 on a booth</div><div class="src">SG budget guides, 2026</div></div>
+    <div class="tile"><div class="v num">SGD 180–350</div><div class="l">per head for a hotel D&amp;D; a 200-person dinner is a SGD 36–70k company budget</div><div class="src">getout.sg cost guides</div></div>
+  </div>
+  <div class="cols cols-2">
+    <div class="card"><h3>Read-through</h3><ul><li>A SGD 450–900 package is 0.8–2% of a wedding budget: below the threshold where couples deliberate hard, and cheaper than the booth it can replace or complement.</li><li>Median first-marriage age keeps rising (31.1 grooms, 29.6 brides), which favours a premium, design-led position over a budget one.</li><li>Corporate buyers are procurement-driven: invoice, DPA, reliability. That is the segment where the privacy pack becomes a closing tool.</li><li>Not found: the number of D&amp;D events per year in Singapore. It is the biggest sizing gap for the most attractive segment.</li></ul></div>
+    <div class="card"><h3>Seasonality and lead times</h3><ul><li>Weddings peak in <b>Mar, May, Sep, Oct, Nov</b>. Corporate D&amp;D peaks <b>Nov–Dec</b>. October–November is the capacity crunch.</li><li>Venues book 9–18 months ahead, D&amp;Ds 6–9 months ahead. Sales conversations run <b>6–18 months before the date</b>.</li><li>7 Dec 2026 to 4 Jan 2027 is a "Year Breaker" month, inauspicious for weddings. Lead with corporate in late 2026.</li><li>Outreach for the Oct–Nov 2027 peak starts in Q1–Q2 2027.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="eyebrow"><span class="n">08</span> Segments</div>
+  <h2>Where to point a 2–4 events-a-month business</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Segment</th><th>Volume</th><th>Willingness to pay</th><th>Sales cycle</th><th>Repeat</th><th>Product fit</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>Weddings</b></td><td>24.7k/yr, one per couple</td><td>High; booth spend already exists</td><td>2–6 months, emotional, referral-led</td><td>None per couple; planners and venues repeat</td><td>Strongest. The disposable ritual was designed for this</td><td><span class="pill good">Lead for brand and content</span></td></tr>
+      <tr><td><b>Corporate D&amp;D, launches, offsites</b></td><td>Many; count not found</td><td>Medium–high; per-head budgets</td><td>2–8 weeks; invoice, DPA, reliability</td><td>High: annual event, several teams</td><td>Live wall, moderation, branding, privacy pack</td><td><span class="pill good">Lead for margin and repeat</span></td></tr>
+      <tr><td><b>Birthdays and private parties</b></td><td>Very many, small budgets</td><td>Low–medium</td><td>Days, impulse</td><td>Low</td><td>Self-serve fit, little service</td><td><span class="pill warn">Self-serve tier from month 6</span></td></tr>
+    </tbody></table></div>
+  <div class="callout amber">Weddings win the brand; corporate wins the P&amp;L. Run both from month 1, but write the corporate pack (security overview, DPA, retention options, invoice terms) before the first D&amp;D pitch, because it is what closes procurement.</div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="eyebrow"><span class="n">09</span> Business model</div>
+  <h2>Service-led first, hybrid by month twelve</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Model</th><th>Revenue per event</th><th>Hours per event</th><th>Brand control</th><th>How easily a clone competes</th><th>Fit now</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pure self-serve software</b></td><td>SGD 40–130</td><td>≈0</td><td>Low; compared on price against USD 49 apps</td><td>Easily. This is exactly what a model can clone in a weekend</td><td><span class="pill bad">Not as the lead</span></td></tr>
+      <tr><td><b>Service-led boutique</b></td><td>SGD 450–1,800</td><td>3–8 incl. kit and day-of</td><td>High</td><td>Poorly. Relationships, presence and a reliability record take years</td><td><span class="pill good">Months 0–6</span></td></tr>
+      <tr><td><b>Hybrid</b></td><td>Mixed</td><td>2–6</td><td>High at the top, medium below</td><td>Medium; the self-serve tier is exposed, the packages are not</td><td><span class="pill good">Target by month 12</span></td></tr>
+    </tbody></table></div>
+  <div class="cols cols-2" style="margin-top:14px">
+    <div class="card"><h3>Why service-led first</h3><ul><li>The empty SGD 126–500 band is only reachable with a service element. Software alone gets anchored to SGD 62.</li><li>Every early event doubles as content: the reveal, the live wall, the reactions.</li><li>Capacity of 2–4 events a month is a boutique's capacity anyway.</li><li>Service is where the moat forms: presence, playbooks, partners, reviews.</li></ul></div>
+    <div class="card"><h3>Why add self-serve later, not never</h3><ul><li>Birthdays and small parties will ask, and saying no wastes demand.</li><li>Priced at SGD 79–99 it stays above the USD 49 anchor and funds itself.</li><li>It needs the multi-event studio (slide 14) to exist first.</li><li>Keep it clearly separate in naming and scope so it never undercuts the packages.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="eyebrow"><span class="n">10</span> Pricing proposal</div>
+  <h2>Three packages, one later self-serve tier</h2>
+  <div class="tiers">
+    <div class="tier"><div class="who">Weddings · parties</div><div class="name">Developed</div><div class="price">SGD 450 <small>per event</small></div><ul><li>Unlimited guests, ten frames each</li><li>Your names, colours, monogram, film stock set</li><li>20 printed QR table cards + 2 signage stands</li><li>WhatsApp line on the night</li><li>Next-day raw backup, curated "first roll" within 48 h</li><li>Moderation help, 90-day gallery, guest downloads</li></ul></div>
+    <div class="tier rec"><div class="who">Weddings · recommended</div><div class="name">Premiere</div><div class="price">SGD 890 <small>per event</small></div><ul><li>Everything in Developed</li><li>Live wall on the venue TV, set up by us, with MC script</li><li>Photo prompts programme tuned to your run-sheet</li><li>Host on site for 2 hours at the reception</li><li>30 4R prints of the first roll, 12-month gallery</li><li>Post-release slideshow ready for the thank-you dinner</li></ul></div>
+    <div class="tier"><div class="who">Corporate</div><div class="name">Studio</div><div class="price">from SGD 1,400 <small>per event</small></div><ul><li>Company branding, custom prompts, welcome copy</li><li>Live wall with staffed setup and teardown</li><li>Security overview, DPA, retention choice 7/30/90 days, deletion confirmation</li><li>Participation and engagement report after the event</li><li>Invoice terms; annual pricing for repeat events</li></ul></div>
+    <div class="tier"><div class="who">Birthdays · from month 6</div><div class="name">Party (self-serve)</div><div class="price">SGD 89 <small>per event</small></div><ul><li>Up to 60 guests, ten frames each</li><li>Film stocks, date stamp, 30-day gallery, downloads</li><li>No service, no kit, no live wall</li><li>Separate name and page so it never anchors the packages</li></ul></div>
+  </div>
+  <div class="cols cols-2" style="margin-top:16px">
+    <div class="card"><h3>Unit economics per event (estimates)</h3><div class="tbl"><table><thead><tr><th>Package</th><th class="num">Price</th><th class="num">Direct cost</th><th class="num">Hours</th><th class="num">Profit / hour</th></tr></thead><tbody>
+      <tr><td>Developed</td><td class="num">450</td><td class="num">70</td><td class="num">3.5</td><td class="num">109</td></tr>
+      <tr><td>Premiere</td><td class="num">890</td><td class="num">170</td><td class="num">7</td><td class="num">103</td></tr>
+      <tr><td>Studio</td><td class="num">1,400</td><td class="num">200</td><td class="num">8</td><td class="num">150</td></tr>
+    </tbody></table></div><p class="note" style="margin-top:8px">Direct cost = cloud (SGD 5–15), cards and signage (40–60), prints (30–60 on Premiere), travel (20–40). Hours include brief, kit, day-of and curation.</p></div>
+    <div class="card"><h3>Pricing rules</h3><ul><li>Never quote against an app. The comparison is the SGD 500–900 booth; we complement it or replace it.</li><li>Fixed prices, no haggling, published on the site. Discounts only as seeding events in months 1–3, framed as "founding weddings".</li><li>Raise Developed to SGD 520 and Premiere to SGD 990 after ten public reviews.</li><li>Retention is a paid lever in this market; we keep 90 days standard and sell 12 months as the upgrade.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s11">
+  <div class="eyebrow"><span class="n">11</span> Differentiation</div>
+  <h2>What compounds and cannot be prompted into existence</h2>
+  <p class="lede">The honest answer to "anyone with Claude can build this": yes, the code. The QR idea is public. The moat is everything around the code that accumulates from doing events.</p>
+  <div class="moat">
+    <div class="card"><b>A reliability record on the day</b>Offline queue, never-lose-a-photo design, a runbook tested at a real wedding. Publish photos-captured versus photos-delivered per event. Sell it as insurance.</div>
+    <div class="card"><b>Presence in the room</b>QR table cards matched to the stationery, a live wall someone set up, an MC script, a human on WhatsApp, a curated first roll the next morning.</div>
+    <div class="card"><b>Curation and house style</b>Prompt and challenge library per event type, the couple's captions, the developed film looks and date stamp as a recognisable signature.</div>
+    <div class="card"><b>Distribution relationships</b>Planners, venues and photographers who bundle us because we complement them. Repeat corporate accounts on annual pricing.</div>
+    <div class="card"><b>A data and feedback loop</b>Participation rates, which prompts work, lens diagnostics across hundreds of phones. Every event makes the product better in ways a clone starts without.</div>
+    <div class="card"><b>Trust assets</b>Reviews, consented showcase galleries, a privacy notice, a DPA, retention and deletion proof, insurance and invoices that pass procurement.</div>
+    <div class="card"><b>Operational know-how</b>iPhone and Android camera quirks, venue connectivity playbooks, print specs, banquet timing. Tacit, undocumented, learned the hard way.</div>
+  </div>
+</section>
+
+<section class="slide" id="s12">
+  <div class="eyebrow"><span class="n">12</span> Barriers to entry</div>
+  <h2>What is defensible, what is not, and who might follow fast</h2>
+  <div class="cols cols-3">
+    <div class="card"><h3>Not defensible</h3><ul><li>The user interface and the film filters as features</li><li>The QR mechanic and the ten-frame limit</li><li>Live slideshow (already standard in the category)</li><li>Any single feature on the scoring table</li></ul></div>
+    <div class="card"><h3>Defensible</h3><ul><li>The combined loop: capture offline, moderate, reveal, deliver, delete, done for the host</li><li>Reputation and reviews in a market that books 9–18 months ahead</li><li>Partner bundles and venue presence</li><li>Corporate accounts with a signed DPA and repeat dates</li><li>The prompt and look library refined across events</li></ul></div>
+    <div class="card"><h3>Fast-follower risks</h3><ul><li>A photo booth company adds a QR camera to its package (highest risk: they own the SG price band and the attendant)</li><li>POV or Scene localise to Singapore with planner partnerships</li><li>A planner builds an in-house version with a model</li><li>Merry Live adds a disposable mode to its live wall</li></ul></div>
+  </div>
+  <div class="callout">Response to each: partner with booth vendors before they build (white-label the camera into their package at a trade price); own the "disposable camera for wedding Singapore" search intent that currently lands on instax rental shops and Carousell; make the studio, the prompts library and the privacy pack the things a planner would rather buy than build.</div>
+</section>
+
+<section class="slide" id="s13">
+  <div class="eyebrow"><span class="n">13</span> Trust and privacy</div>
+  <h2>Already better than the market. Now make it a selling point.</h2>
+  <div class="cols cols-2">
+    <div class="card"><h3>Verified posture today</h3><ul><li>Single processor: Google Cloud, Singapore region, your own project. No other vendor touches the data.</li><li>Zero analytics, ad, font or tracker requests. No referrer, no indexing.</li><li>Guests are anonymous IDs plus a nickname. No phone, email or account.</li><li>Location and device metadata stripped on the phone before upload.</li><li>Host moderation before reveal, PIN plus secret link, one-day expiring exports, full deletion at the retention date.</li><li>Caveats to state plainly: platform logs keep anonymous IDs about 30 days; the infrastructure is a US-owned cloud.</li></ul></div>
+    <div class="card"><h3>The corporate pack to write</h3><ul><li>Privacy notice page and a named data-protection contact</li><li>One-page security overview: data flow, region, encryption, access model, subprocessors (Google only), incident contact</li><li>Short data-processing agreement placing the host as the organisation collecting the photos and us as intermediary under written contract, which is the clean PDPA route</li><li>Retention options 7/30/90 days, deletion confirmation email</li><li>Venue consent signage and an invite line; guest route to request removal</li><li>Inherited Google ISO 27001 / SOC 2 statement; our own controls listed</li></ul></div>
+  </div>
+  <div class="cols cols-2" style="margin-top:14px">
+    <div class="card"><h3>PDPA points that shape the product</h3><ul><li>A photo of a person is personal data; attendance is not consent. Notice at the point of capture, signage at the venue, an opt-out route.</li><li>The "publicly available" exception does not cover a private banquet. Do not lean on it.</li><li>Retention must be a stated, finite schedule. Our default auto-delete satisfies s.25 and doubles as the market's standard upgrade lever.</li><li>Breach notification to PDPC where harm is likely or 500+ people are affected. Put the step in the runbook.</li></ul></div>
+    <div class="card"><h3>Hygiene backlog</h3><ul><li>Two-factor authentication on the Google account that owns the project (the single largest risk)</li><li>Shorten Cloud Logging retention; keep nicknames out of function logs</li><li>Incident runbook and a deletion-confirmation script</li><li>Later: PDPC Data Protection Trustmark once corporate volume justifies it</li></ul><p class="note">Research, not legal advice. PDPC guidance was read via secondary summaries; confirm against the primary guidelines.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s14">
+  <div class="eyebrow"><span class="n">14</span> Multi-event replication</div>
+  <h2>From one wedding to a new event in minutes</h2>
+  <p class="lede">Today the app is one event per Firebase project: console clicks, scripts and a 15-minute deploy per event. Three paths forward.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Option</th><th>What it is</th><th>Time to a new event</th><th>Isolation and privacy</th><th>Effort</th><th>Cost</th><th>Fits</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Project per event, scripted</b></td><td>One script creates the project, links billing, enables services, deploys, seeds config, PIN and admin, and generates the QR and signage PDFs: an Event Kit</td><td>20–30 min, hands-off</td><td>Strongest: each client is a separate project; deletion is deleting the project. Sells well to corporates</td><td>About one build session</td><td>Billing per project, project quota to raise, one hosting domain per event</td><td><span class="pill good">Now</span></td></tr>
+      <tr><td><b>B. Multi-tenant studio</b></td><td>Refactor to events/{id}: config, guests, photos, storage and rules parameterised; a "studio" admin creates events from a form; per-event admin access</td><td>Seconds</td><td>Rules-based, weaker than A but standard for the category</td><td>3–5 build sessions incl. rules tests and end-to-end tests</td><td>One bill; enables self-serve and analytics</td><td><span class="pill warn">By month 6</span></td></tr>
+      <tr><td><b>C. Hybrid</b></td><td>B for weddings, parties and self-serve; A as a paid "dedicated environment" add-on for corporates</td><td>Seconds or 30 min</td><td>Best of both, sold as a tier</td><td>A + B</td><td>As above</td><td><span class="pill good">Steady state</span></td></tr>
+    </tbody></table></div>
+  <div class="cols cols-2" style="margin-top:14px">
+    <div class="card"><h3>Per-event operations checklist</h3><div class="kv">
+      <b>T-14 d</b><span>Brief call: names, date, colours, run-sheet, prompts, retention choice</span>
+      <b>T-7 d</b><span>Event created; kit shipped: QR table cards, signage, MC script, WhatsApp templates</span>
+      <b>T-1 d</b><span>Smoke test on two phones; live wall test at venue if Premiere</span>
+      <b>Day</b><span>Runbook; WhatsApp line; pause switch if anything looks wrong</span>
+      <b>+1 d</b><span>Raw ZIP backup; first-roll curation</span>
+      <b>+7 d</b><span>Host reviews and hides; release; share PIN; slideshow file</span>
+      <b>Retention</b><span>Deletion at the agreed date; confirmation email; ask for the review</span>
+    </div></div>
+    <div class="card"><h3>Automation backlog</h3><ul><li>Kit generator: QR cards matched to stationery colours, A5 signage, MC script, invite line</li><li>Event creation form with theme presets per segment</li><li>Retention scheduler and deletion certificate</li><li>Participation report per event (guests, frames, prompts used)</li><li>Partner white-label: a booth vendor's logo on the cards and gallery</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s15">
+  <div class="eyebrow"><span class="n">15</span> Product roadmap</div>
+  <h2>Features that raise the cost of copying</h2>
+  <div class="cols cols-3">
+    <div class="card"><h3>Next 3 months</h3><ul><li>Event Kit script (option A)</li><li>Prompts and challenges on the camera, per event type</li><li>English and Chinese guest interface</li><li>Privacy notice, DPA, retention options</li><li>Participation stats in admin</li></ul></div>
+    <div class="card"><h3>Months 3–6</h3><ul><li>Multi-event studio (option B)</li><li>Print fulfilment: first-roll 4R prints, photobook export</li><li>Live wall hardware kit: tablet, stand, HDMI stick, checklist</li><li>Seasonal film stocks and stamp styles</li><li>Corporate engagement report</li></ul></div>
+    <div class="card"><h3>Months 6–12</h3><ul><li>Self-serve Party tier</li><li>Audio guestbook alongside a frame</li><li>Partner white-label and reseller pricing</li><li>Dedicated-environment add-on for corporates</li><li>Malay and Tamil interfaces if demand shows</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s16">
+  <div class="eyebrow"><span class="n">16</span> Brand</div>
+  <h2>Name directions and a positioning statement</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Direction</th><th>Names</th><th>Angle</th><th>Fit</th></tr></thead>
+    <tbody>
+      <tr><td>The disposable ritual</td><td><b>Ten Frames</b>, Wind-On, Roll Call</td><td>The limit is the fun; every guest a photographer</td><td><span class="pill good">Recommended</span></td></tr>
+      <tr><td>Film and darkroom craft</td><td><b>Latent</b>, Darkroom Days, Fixer &amp; Frame</td><td>Developed after the night: anticipation, craft</td><td><span class="pill good">Strong for premium</span></td></tr>
+      <tr><td>Keepsake</td><td>Second Look, Kept Frames, Afterglow</td><td>What you missed while you were living it</td><td><span class="pill warn">Softer, less distinctive</span></td></tr>
+      <tr><td>Singapore-local</td><td>Rojak Roll, Lor Frames</td><td>Local warmth and humour</td><td><span class="pill warn">Risky for corporate</span></td></tr>
+      <tr><td>Abstract</td><td>Reelo, Filmwind</td><td>Brandable, needs heavier marketing</td><td><span class="pill bad">Not for a side business</span></td></tr>
+    </tbody></table></div>
+  <div class="cols cols-2" style="margin-top:14px">
+    <div class="card accent"><h3>Positioning statement</h3><p>For hosts who want every guest to be the photographer, <b>Ten Frames</b> turns any phone into a disposable camera. No app, no previews. The photos are developed and revealed after the night, and someone makes sure not a single frame is lost.</p><p><b>Taglines:</b> "Shoot now. See it later." · "Every guest, ten frames, one night." · "Developed after the party."</p></div>
+    <div class="card"><h3>Checks before committing</h3><ul><li>Domain and Instagram handle availability could not be checked from the research environment. Check tenframes.sg, tenframes.com and @tenframes manually.</li><li>Trademark search on IPOS for the shortlist.</li><li>Say it aloud at a banquet: "Scan the Ten Frames card on your table" works; "Scan the Latent card" does not.</li><li>Keep the self-serve tier under a sub-brand ("Ten Frames Party") so it never anchors the packages.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s17">
+  <div class="eyebrow"><span class="n">17</span> Go-to-market timeline</div>
+  <h2>Twelve months at a side-business pace</h2>
+  <div class="tl" id="tl">
+    <div class="m">M1</div><div class="m">M2</div><div class="m">M3</div><div class="m">M4</div><div class="m">M5</div><div class="m">M6</div><div class="m">M7</div><div class="m">M8</div><div class="m">M9</div><div class="m">M10</div><div class="m">M11</div><div class="m">M12</div>
+    <div class="bar-seg" style="--from:1;--len:1" data-when="M1">Brand, site with demo event, pricing page, privacy notice, booking form, WhatsApp Business</div>
+    <div class="bar-seg amber" style="--from:1;--len:3" data-when="M1–3">Five founding events at half price: 3 weddings, 1 corporate D&amp;D, 1 birthday, all for testimonials and content</div>
+    <div class="bar-seg" style="--from:2;--len:2" data-when="M2–3">Partner outreach: 15 planners, photographers and booth vendors; reciprocal and white-label offers</div>
+    <div class="bar-seg" style="--from:2;--len:11" data-when="M2–12">Content engine: 4–5 short-form posts a week from real events; DM as the conversion surface</div>
+    <div class="bar-seg amber" style="--from:3;--len:2" data-when="M3–4">Corporate pack live (security overview, DPA, retention options); pitch event managers for the Nov–Dec D&amp;D season</div>
+    <div class="bar-seg" style="--from:4;--len:3" data-when="M4–6">Directory listings (SingaporeBrides, Blissful Brides, Bridely, Vows); SEO pages per segment; first case study</div>
+    <div class="bar-seg plain" style="--from:5;--len:2" data-when="M5–6">Multi-event studio built; kit generator; prompts library v2</div>
+    <div class="bar-seg amber" style="--from:7;--len:1" data-when="M7">Raise prices after ten public reviews; referral gift for couples</div>
+    <div class="bar-seg" style="--from:7;--len:3" data-when="M7–9">Launch Party self-serve tier; wedding fair via a partner booth (BOWS / SingaporeBrides fair)</div>
+    <div class="bar-seg plain" style="--from:10;--len:3" data-when="M10–12">Decide: hire or partner for on-site ops; annual corporate contracts; SEA expansion triggers</div>
+  </div>
+  <div class="cols cols-3" style="margin-top:14px">
+    <div class="card"><h3>Weekly cadence</h3><ul><li>2 h partner outreach and follow-ups</li><li>2 h content from the last event</li><li>1 h enquiry replies within the same day</li><li>Event work as booked</li></ul></div>
+    <div class="card"><h3>KPIs</h3><ul><li>Enquiries and close rate</li><li>Price realised versus list</li><li>Guest participation and frames per guest</li><li>Photos delivered versus captured (target 99.5%)</li><li>Reviews and referral share</li></ul></div>
+    <div class="card"><h3>Kill or pivot criteria</h3><ul><li>Fewer than 6 paid events by month 6 at list price</li><li>Participation below 40% of guests at three events in a row</li><li>Any event with lost photos not recovered within 24 h</li><li>Corporate close rate below 1 in 8 pitches by month 9</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s18">
+  <div class="eyebrow"><span class="n">18</span> Channels</div>
+  <h2>Channel plan, ranked on the evidence</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Channel</th><th>Why</th><th>Economics</th><th>Main unknown</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Short-form content + DM</b> (Instagram, TikTok, Lemon8)</td><td>The product's output is the content: reveals, live-wall clips, the first roll. DM is the SG conversion surface</td><td>Near-zero marginal cost; 4–5 posts a week</td><td>No SG wedding-vendor acquisition benchmark found</td></tr>
+      <tr><td>2</td><td><b>Reciprocal and white-label partnerships</b></td><td>Referral fees of 5–20% on a SGD 450 event are invisible to a planner; reciprocal referral and trade pricing are what the industry actually uses</td><td>White-label: booth vendor sells our camera inside their package at a trade price</td><td>Singapore-specific referral norms not found</td></tr>
+      <tr><td>3</td><td><b>Directories</b> (SingaporeBrides, Blissful Brides, Bridely, Vows.sg)</td><td>Where couples shortlist; they own the category search intent</td><td>Listing fees quote-only</td><td>Fees not found</td></tr>
+      <tr><td>4</td><td><b>Corporate via event managers</b> (Get Out! Events and peers)</td><td>SGD 180–350 per head budgets; booths are a standard line item; annual repeat</td><td>One relationship, several events a year</td><td>Number of D&amp;Ds per year not found</td></tr>
+      <tr><td>5</td><td><b>Wedding fairs</b> (MBS: BOWS, SingaporeBrides fair)</td><td>Credibility and 80–90 co-exhibitors in two days</td><td>Exhibitor cost not published; share a partner booth first</td><td>Booth cost</td></tr>
+      <tr><td>6</td><td><b>Carousell</b></td><td>Real demand, but listings anchor at SGD 368–400 for two hours and the culture is haggling</td><td>One narrow lead-capture listing, fixed price, every chat routed to the site</td><td>Chat fee of 1–2.5% capped at SGD 30 per contact once professional</td></tr>
+      <tr><td>7</td><td><b>Google Ads</b></td><td>SG wedding clicks cost SGD 2–8, competitive terms 5–15; at 3% enquiry and 30% close, a booking costs about SGD 555</td><td>Minimum test budget exceeds monthly revenue</td><td>Exact keyword CPCs not found</td></tr>
+    </tbody></table></div>
+  <div class="callout amber"><b>Carousell verdict.</b> Not the storefront. The platform anchors the category at the discounted end (SGD 368–400 against SGD 500–900 elsewhere), sellers are told to pad 20% for bargaining, and Carousell itself built a separate Luxury business because premium does not work in the open feed. If used at all: one entry-level listing with a firm price, purely to learn what buyers ask and to route them to the brand.</div>
+</section>
+
+<section class="slide" id="s19">
+  <div class="eyebrow"><span class="n">19</span> Financials</div>
+  <h2>Three scenarios for the first twelve months</h2>
+  <p class="lede">Founding events in months 1–3 at half price. Fixed setup of SGD 3,000: live-wall kit, insurance, domain, signage stock, directory listings. Six hours a month of sales and content on top of event hours.</p>
+  <div class="chart" id="finChart"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Scenario</th><th>Monthly mix</th><th class="num">Events</th><th class="num">Revenue</th><th class="num">Direct cost</th><th class="num">Fixed</th><th class="num">Profit</th><th class="num">Hours</th><th class="num">Profit / hour</th><th>Breakeven</th></tr></thead>
+    <tbody>
+      <tr><td>Conservative</td><td>1 Developed + 1 Premiere</td><td class="num">24</td><td class="num">14,070</td><td class="num">2,880</td><td class="num">3,000</td><td class="num">8,190</td><td class="num">198</td><td class="num">41</td><td>Month 5</td></tr>
+      <tr><td><b>Base</b></td><td>1.5 Developed + 1 Premiere + 0.5 Studio</td><td class="num">36</td><td class="num">23,782</td><td class="num">4,500</td><td class="num">3,000</td><td class="num">16,282</td><td class="num">267</td><td class="num">61</td><td>Month 4</td></tr>
+      <tr><td>Stretch</td><td>1.5 Developed + 1.5 Premiere + 1 Studio</td><td class="num">48</td><td class="num">35,805</td><td class="num">6,720</td><td class="num">3,000</td><td class="num">26,085</td><td class="num">357</td><td class="num">73</td><td>Month 3</td></tr>
+    </tbody></table></div>
+  <p class="note">All figures SGD, before tax and before the owner's time. The stretch case is capacity-bound in October–November; the mix assumes corporate work fills the wedding-off months.</p>
+</section>
+
+<section class="slide" id="s20">
+  <div class="eyebrow"><span class="n">20</span> Risks and next 30 days</div>
+  <h2>What could go wrong, and what to do first</h2>
+  <div class="cols cols-2">
+    <div class="card"><h3>Risks</h3><ul>
+      <li><b>Booth vendors add a QR camera.</b> Mitigation: partner first, white-label at trade price.</li><li><b>A lost-photo incident at a wedding.</b> Mitigation: the queue design, day-of runbook, published delivery stat, insurance.</li><li><b>Owner capacity in Oct–Nov.</b> Mitigation: cap bookings, pre-book a trained helper, price the peak higher.</li><li><b>Phone camera quirks on a new iPhone release.</b> Mitigation: the diagnostics sheet and a September test round each year.</li><li><b>Procurement asks for non-US cloud.</b> Mitigation: Singapore region, dedicated-environment add-on, honest answer; walk away if it is a hard block.</li><li><b>Research gaps:</b> D&amp;D event counts, fair costs and directory fees were not found. Fill them in the first partner calls.</li>
+    </ul></div>
+    <div class="card accent"><h3>Next 30 days</h3><ul>
+      <li>Pick the name; check domain, handle and IPOS; register</li><li>Write the privacy notice, security one-pager and DPA-lite; turn on 2FA and shorten log retention</li><li>Build the Event Kit script (option A) and run one dry event end to end</li><li>Landing page with a live demo event, three packages, booking form, WhatsApp Business</li><li>Line up five founding events; the own wedding gallery as showcase (with consent)</li><li>Send the partner offer to 15 names; book two coffees with booth vendors</li><li>Draft the corporate pitch for Nov–Dec D&amp;Ds and send it to three event managers</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="slide" id="s21">
+  <div class="eyebrow"><span class="n">21</span> Brainstorm</div>
+  <h2>Open questions for us to work through</h2>
+  <div class="q"><b>Q1</b>Name: Ten Frames, Latent, or something else? What does it sound like when an MC says it?</div>
+  <div class="q"><b>Q2</b>How much on-site presence do you want to give personally, and at which price does a helper make sense?</div>
+  <div class="q"><b>Q3</b>Would you rather approach booth vendors as partners (white-label) or compete with them head-on?</div>
+  <div class="q"><b>Q4</b>Weddings first, or corporate first for the Nov–Dec season given the Year Breaker month?</div>
+  <div class="q"><b>Q5</b>Which package should the founding events use, and how many should be free versus half price?</div>
+  <div class="q"><b>Q6</b>Prints: bundle a first-roll print set in Premiere, or sell prints as an add-on?</div>
+  <div class="q"><b>Q7</b>Multi-event: build the scripted Event Kit now and the studio by month 6, or go straight to the studio?</div>
+  <div class="q"><b>Q8</b>Is a SGD 89 self-serve tier worth the brand risk, or should birthdays wait a year?</div>
+</section>
+
+<section class="slide" id="s22">
+  <div class="eyebrow"><span class="n">22</span> Appendix</div>
+  <h2>Method, rubric and key sources</h2>
+  <div class="cols cols-2">
+    <div class="card"><h3>Scoring rubric (0–5 each, 60 max)</h3><ul style="font-size:.9rem">
+      <li>Zero-install QR flow · Disposable mechanic (no preview, snap limit) · Offline resilience · Live wall / TV · Film looks and date stamp · Moderation before reveal</li>
+      <li>Guest self-download · Own-film attribution · Per-event theming · Multi-language · Privacy (metadata strip, retention, PIN) · On-site service options</li>
+      <li>0 = no published evidence; 5 = complete, documented. Competitors scored from public pages and reviews; ours from the code.</li>
+    </ul><h3 style="margin-top:14px">Verification</h3><p style="font-size:.9rem">The research environment's network policy blocked direct access to most vendor, SingStat, PDPC and marketplace pages. Figures were taken from search-engine snippets of the cited pages and cross-checked across independent sources where possible. Three spot checks re-run by the coordinator matched exactly (POV 100-guest price, SingStat 2025 marriages, Happybooth two-hour price band). Treat every competitor price as "re-check before quoting".</p></div>
+    <div class="card"><h3>Key sources (accessed 20 Sep 2026)</h3><ul class="src-list" style="columns:1">
+      <li>SingStat, Statistics on Marriages and Divorces 2025 (via AsiaOne)</li>
+      <li>pov.camera pricing; blog.joinmymoment.com POV pricing; oureventalbum.com POV review</li>
+      <li>scenedisposable.com blog and comparison pages</li>
+      <li>guestpix.com pricing; easyweddingalbum.com comparisons; guestcam.co; wedibox.com; kululu.com; lense.app</li>
+      <li>eventpix.photo; snapbar.com; event-photowall.com; merry.live</li>
+      <li>isnapphotography.sg; printaparty.sg; happybooth.sg; partymojo.com.sg; pastlanes.com; ubersnap.com; thesmartlocal.com photobooth guide; epicmedia.com.sg 2026 price guide</li>
+      <li>carousell.sg event-services listings; support.carousell.com fee pages; singsaver.com.sg; marketingagency.sg</li>
+      <li>getout.sg D&amp;D cost guides; venuerific.com; vows.sg; dehallsg.com; bananainvite.com auspicious dates</li>
+      <li>singaporebrides.com; blissfulbrides.sg; bridely.sg</li>
+      <li>PDPC Advisory Guidelines on Selected Topics (photography) via lexology.com; PDPC retention guide via complyhq.app; klobbi.com event consent guidance</li>
+      <li>thinksplendid.com referral norms; equinetacademy.com and firstpagedigital.sg CPC benchmarks; wordstream.com 2026 benchmarks</li>
+    </ul><p class="note">Full list with URLs and what each supports: research files r1-competitors.csv, r1-notes.md, r2-pricing.md, r2-market.md, r2-channels.md and sources.md.</p></div>
+  </div>
+</section>
+
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const DATA = {
+  features: ["QR, no install","Disposable mechanic","Offline","Live wall","Film looks + stamp","Moderate then reveal","Guest download","Own film","Theming","Languages","Privacy","On-site service"],
+  competitors: [
+    {name:"Ours (current)",cat:"a",scores:[5,5,5,4,5,5,4,3,3,0,4,1],total:44,ours:true},
+    {name:"POV",cat:"a",scores:[5,5,0,3,4,3,4,4,3,0,2,4],total:37},
+    {name:"PrintaParty",cat:"c",scores:[2,0,5,3,2,0,3,0,5,0,2,5],total:32},
+    {name:"Snapbar",cat:"b",scores:[4,0,0,5,2,4,3,0,5,0,3,5],total:31},
+    {name:"PartyMojo Photobooth",cat:"c",scores:[2,0,5,3,2,0,3,0,5,0,2,5],total:31},
+    {name:"Scene",cat:"a",scores:[5,5,0,0,3,3,4,3,3,0,2,0],total:30},
+    {name:"Happybooth",cat:"c",scores:[2,0,5,2,2,0,3,0,5,0,2,5],total:30},
+    {name:"EventPix.photo",cat:"b",scores:[5,3,0,5,2,4,4,0,3,0,2,1],total:29},
+    {name:"Event Photowall",cat:"b",scores:[5,0,0,5,2,4,4,0,4,2,2,1],total:29},
+    {name:"Pastlanes (instax rental)",cat:"c",scores:[0,5,5,0,5,0,0,3,1,0,3,4],total:26},
+    {name:"GUESTPIX",cat:"a",scores:[5,0,0,3,1,2,4,1,3,0,2,1],total:25},
+    {name:"Merry Live (SG)",cat:"b",scores:[5,0,0,5,1,2,3,0,3,0,2,4],total:25},
+    {name:"Lense",cat:"a",scores:[5,4,0,3,2,1,3,2,1,0,1,1],total:23},
+    {name:"Kululu",cat:"a",scores:[5,0,0,3,1,2,4,1,3,0,2,2],total:23},
+    {name:"Later Cam",cat:"a",scores:[3,4,0,0,3,2,3,2,1,0,1,2],total:21},
+    {name:"iCloud Shared Album",cat:"d",scores:[2,0,3,1,0,2,4,3,0,5,1,0],total:21},
+    {name:"Dispo",cat:"a",scores:[1,5,0,0,4,1,3,2,0,0,1,1],total:18},
+    {name:"WhatsApp / Telegram group",cat:"d",scores:[3,0,3,0,0,0,4,3,0,4,0,0],total:17},
+    {name:"Google Photos shared album",cat:"d",scores:[2,0,2,1,0,1,4,2,0,3,0,0],total:15}
+  ],
+  prices: [
+    {v:"Joy (free)",sgd:0,t:"s"},{v:"EventSnap",sgd:13,t:"s"},{v:"Snapeen",sgd:32,t:"s"},{v:"POV 100 guests",sgd:44,t:"s"},{v:"Lense",sgd:44,t:"s"},{v:"Kululu Plus",sgd:49,t:"s"},{v:"WeddingSnap",sgd:51,t:"s"},{v:"GUESTPIX Classic",sgd:62,t:"s"},{v:"Wedibox Wedding",sgd:62,t:"s"},{v:"GuestCam Standard",sgd:62,t:"s"},{v:"POV + Business add-on",sgd:70,t:"s"},{v:"Gather Shot Basic",sgd:76,t:"s"},{v:"Wedibox All-in-one",sgd:100,t:"s"},{v:"GuestCam Premium",sgd:123,t:"s"},{v:"Kululu Pro",sgd:126,t:"s"},{v:"GUESTPIX Plus",sgd:151,t:"s"},{v:"GUESTPIX Premium",sgd:225,t:"s"},{v:"EventPix",sgd:252,t:"s"},
+    {v:"Roving Polaroid 90 min",sgd:300,t:"p"},{v:"Carousell booth 2 h",sgd:380,t:"p"},{v:"Merry Live (SG live wall)",sgd:428,t:"b"},{v:"Happybooth 2 h",sgd:450,t:"p"},{v:"iSnap booth 2 h",sgd:450,t:"p"},{v:"Happybooth 2 h (alt page)",sgd:518,t:"p"},{v:"Uniquebooth 2 h",sgd:500,t:"p"},{v:"FunPics 2 h",sgd:550,t:"p"},{v:"iSnap wedding 3 h",sgd:600,t:"p"},{v:"Ubersnap classic 1 h",sgd:599,t:"p"},{v:"Ubersnap 360 2 h",sgd:799,t:"p"},{v:"PrintaParty",sgd:888,t:"p"},{v:"Ubersnap holographic",sgd:999,t:"p"},
+    {v:"Ours: Developed",sgd:450,t:"o"},{v:"Ours: Premiere",sgd:890,t:"o"},{v:"Ours: Studio",sgd:1400,t:"o"},{v:"Ours: Party (later)",sgd:89,t:"o"}
+  ],
+  fin: {
+    "Conservative":[-2570,-2140,-1710,-610,490,1590,2690,3790,4890,5990,7090,8190],
+    "Base":[-2242,-1485,-728,1162,3052,4942,6832,8722,10612,12502,14392,16282],
+    "Stretch":[-1855,-710,435,3285,6135,8985,11835,14685,17535,20385,23235,26085]
+  },
+  map: [ // x: 0 software .. 100 physical ; y: 0 self-serve .. 100 staffed service
+    {n:"POV",x:14,y:16,c:"a",lx:12,ly:-8},{n:"Scene",x:9,y:9,c:"a",lx:12,ly:12},{n:"GUESTPIX",x:17,y:11,c:"a"},{n:"Kululu",x:19,y:14,c:"a"},{n:"Lense",x:12,y:12,c:"a"},{n:"Later Cam",x:35,y:14,c:"a",lx:12,ly:4},{n:"Dispo",x:7,y:5,c:"a"},
+    {n:"EventPix",x:20,y:24,c:"b",lx:12,ly:-6},{n:"Event Photowall",x:24,y:20,c:"b"},{n:"Merry Live",x:30,y:48,c:"b",lx:12,ly:4},{n:"Snapbar",x:40,y:80,c:"b",lx:12,ly:4},
+    {n:"PartyMojo",x:88,y:85,c:"c"},{n:"PrintaParty",x:90,y:88,c:"c",lx:12,ly:-4},{n:"Happybooth",x:86,y:82,c:"c"},{n:"Pastlanes (instax)",x:95,y:30,c:"c",lx:-12,ly:4,anchor:"end"},
+    {n:"Google Photos, WhatsApp, iCloud",x:4,y:2,c:"d",lx:12,ly:4},{n:"WhatsApp group",x:3,y:1,c:"d"},{n:"iCloud album",x:5,y:3,c:"d"},
+    {n:"Ours today",x:24,y:30,c:"o",lx:12,ly:4},{n:"Ours: Premiere (proposed)",x:45,y:60,c:"o2",lx:12,ly:4},{n:"Ours: Studio (proposed)",x:52,y:74,c:"o2",lx:12,ly:4}
+  ]
+};
+const css = (v)=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const catColor = {a:"var(--s1)",b:"var(--s2)",c:"var(--s3)",d:"var(--ink-3)",o:"var(--accent)",o2:"var(--amber)"};
+const catLabel = {a:"QR / disposable app",b:"Live wall",c:"SG physical",d:"Free baseline"};
+const tip = document.getElementById('tip');
+function showTip(e,html){tip.textContent=html;tip.style.opacity=1;moveTip(e)}
+function moveTip(e){const x=Math.min(e.clientX+12,window.innerWidth-280);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+
+/* TOC */
+(function(){const toc=document.getElementById('toc');document.querySelectorAll('section.slide').forEach(s=>{if(s.id==='s1')return;const n=s.querySelector('.eyebrow .n')?.textContent||'';const t=s.querySelector('h2')?.textContent||'';const a=document.createElement('a');a.href='#'+s.id;const sp=document.createElement('span');sp.textContent=n;a.append(sp,document.createTextNode(t));toc.appendChild(a)})})();
+
+/* Heat map */
+(function(){
+  const host=document.getElementById('heat');let key='total',dir=-1;
+  function heat(v){const t=v/5;return `color-mix(in srgb, var(--heat5) ${Math.round(t*100)}%, var(--heat0))`}
+  function render(){
+    const rows=[...DATA.competitors].sort((a,b)=>{if(key==='name')return dir*a.name.localeCompare(b.name);if(key==='total')return dir*(a.total-b.total);return dir*(a.scores[key]-b.scores[key])});
+    const tbl=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');
+    const mk=(label,k,cls)=>{const th=document.createElement('th');th.textContent=label;th.tabIndex=0;th.className=cls||'';th.setAttribute('aria-sort',key===k?(dir<0?'descending':'ascending'):'none');const go=()=>{if(key===k)dir*=-1;else{key=k;dir=(k==='name')?1:-1}render()};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};return th};
+    tr.append(mk('Vendor','name'));DATA.features.forEach((f,i)=>tr.append(mk(f,i)));tr.append(mk('Total','total','num'));thead.append(tr);tbl.append(thead);
+    const tb=document.createElement('tbody');
+    rows.forEach(r=>{const tr=document.createElement('tr');if(r.ours)tr.className='ours';const td=document.createElement('td');td.className='name';td.textContent=r.name;const c=document.createElement('span');c.className='cat';c.textContent=catLabel[r.cat];td.append(c);tr.append(td);
+      r.scores.forEach((v,i)=>{const d=document.createElement('td');d.className='h';d.textContent=v;d.style.background=heat(v);d.style.color=v>=3?'var(--accent-ink)':'var(--ink)';d.onmouseenter=e=>showTip(e,`${r.name} · ${DATA.features[i]}: ${v}/5`);d.onmousemove=moveTip;d.onmouseleave=hideTip;tr.append(d)});
+      const t=document.createElement('td');t.className='num';t.textContent=r.total;t.style.fontWeight=600;tr.append(t);tb.append(tr)});
+    tbl.append(tb);host.replaceChildren(tbl);
+  }
+  render();
+})();
+
+/* Price strip chart */
+(function(){
+  const host=document.getElementById('priceChart');const W=1000,H=360,L=40,R=20,T=52,B=50;const max=1500;const x=v=>L+(W-L-R)*Math.min(v,max)/max;
+  const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Price per 100-guest event in SGD, software versus on-site services and our proposed packages');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  // bands
+  const band=(a,b,fill,label,dy,anchor)=>{svg.append(el('rect',{x:x(a),y:T,width:x(b)-x(a),height:H-T-B,fill,opacity:.9}));const ax=anchor==='start'?x(a):(x(a)+x(b))/2;const tx=el('text',{x:ax,y:T-dy,'text-anchor':anchor||'middle','font-size':'12','fill':css('--ink-2'),'font-family':'IBM Plex Mono, monospace'});tx.textContent=label;svg.append(tx)};
+  band(44,126,css('--accent-soft'),'software core 44–126',30,'start');band(126,500,css('--amber-soft'),'empty band 126–500',12);band(500,900,css('--rule-2'),'SG on-site 500–900',12);
+  // axis
+  [0,250,500,750,1000,1250,1500].forEach(v=>{svg.append(el('line',{x1:x(v),x2:x(v),y1:H-B,y2:H-B+6,stroke:css('--ink-3')}));const t=el('text',{x:x(v),y:H-B+22,'text-anchor':'middle','font-size':'12',fill:css('--ink-2'),'font-family':'IBM Plex Mono, monospace'});t.textContent=v===1500?'1500+':String(v);svg.append(t)});
+  svg.append(el('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:css('--rule')}));
+  const lanes={s:100,b:160,p:220,o:280};const laneLabel={s:'Software',b:'Live wall',p:'SG physical',o:'Ours (proposed)'};const col={s:'var(--s1)',b:'var(--s2)',p:'var(--s3)',o:'var(--accent)'};
+  Object.keys(lanes).forEach(k=>{const t=el('text',{x:W-R,y:lanes[k]-14,'text-anchor':'end','font-size':'12',fill:css('--ink-2'),'font-family':'Public Sans, sans-serif','font-weight':'600'});t.textContent=laneLabel[k];svg.append(t);svg.append(el('line',{x1:L,x2:W-R,y1:lanes[k],y2:lanes[k],stroke:css('--rule-2')}))});
+  // jitter within lane to avoid overlaps
+  const used={};DATA.prices.forEach(p=>{const key=p.t+Math.round(x(p.sgd)/12);const j=(used[key]=(used[key]||0)+1)-1;const cy=lanes[p.t]+(j%2?-1:1)*Math.ceil(j/2)*9;
+    const c=el('circle',{cx:x(p.sgd),cy,r:p.t==='o'?7:5.5,fill:col[p.t],stroke:css('--card'),'stroke-width':'2'});c.style.cursor='default';
+    c.addEventListener('mouseenter',e=>showTip(e,`${p.v}: SGD ${p.sgd}`));c.addEventListener('mousemove',moveTip);c.addEventListener('mouseleave',hideTip);svg.append(c);
+    if(p.t==='o'){const t=el('text',{x:x(p.sgd),y:cy+22,'text-anchor':'middle','font-size':'11',fill:css('--ink'),'font-family':'Public Sans, sans-serif'});t.textContent=p.v.replace('Ours: ','');svg.append(t)}});
+  host.append(svg);const cap=document.createElement('div');cap.className='cap';cap.textContent='SGD per event, USD converted at 1.27. Hover a dot for the vendor. Software prices are the cheapest tier covering 100 guests with downloads; on-site prices are two-to-three-hour packages.';host.append(cap);
+})();
+
+/* Market map */
+(function(){
+  const host=document.getElementById('mapChart');const W=1000,H=520,P=60;const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Market map: software to physical on the horizontal axis, self-serve to staffed service on the vertical axis');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};const x=v=>P+(W-2*P)*v/100;const y=v=>H-P-(H-2*P)*v/100;
+  // empty quadrant highlight
+  svg.append(el('rect',{x:x(30),y:y(85),width:x(75)-x(30),height:y(35)-y(85),fill:css('--amber-soft'),rx:10}));
+  const q=el('text',{x:x(52),y:y(40),'text-anchor':'middle','font-size':'13',fill:css('--amber'),'font-family':'IBM Plex Mono, monospace'});q.textContent='open band: software + light service at a serviced price';svg.append(q);
+  svg.append(el('line',{x1:x(50),x2:x(50),y1:y(0),y2:y(100),stroke:css('--rule')}));svg.append(el('line',{x1:x(0),x2:x(100),y1:y(50),y2:y(50),stroke:css('--rule')}));
+  svg.append(el('rect',{x:P,y:P,width:W-2*P,height:H-2*P,fill:'none',stroke:css('--rule')}));
+  const lab=(t,xx,yy,anchor,rot)=>{const e=el('text',{x:xx,y:yy,'text-anchor':anchor||'middle','font-size':'12',fill:css('--ink-2'),'font-family':'IBM Plex Mono, monospace',transform:rot?`rotate(-90 ${xx} ${yy})`:''});e.textContent=t;svg.append(e)};
+  lab('← software value',x(2),H-P+30,'start');lab('physical output →',x(98),H-P+30,'end');lab('self-serve link',P-30,y(3),'start',true);lab('staffed service →',P-30,y(97),'end',true);
+  DATA.map.forEach(p=>{const cx=x(p.x),cy=y(p.y);const r=p.c.startsWith('o')?9:6.5;const attrs={cx,cy,r,fill:catColor[p.c],stroke:css('--card'),'stroke-width':'2'};if(p.c==='o2'){attrs.fill=css('--card');attrs.stroke=catColor.o2;attrs['stroke-width']='3';attrs['stroke-dasharray']='4 3'}const c=el('circle',attrs);c.addEventListener('mouseenter',e=>showTip(e,p.n));c.addEventListener('mousemove',moveTip);c.addEventListener('mouseleave',hideTip);svg.append(c);
+    if(p.lx!==undefined){const t=el('text',{x:cx+p.lx,y:cy+p.ly,'text-anchor':p.anchor||'start','font-size':'12',fill:css('--ink'),'font-family':'Public Sans, sans-serif','font-weight':p.c.startsWith('o')?'600':'400'});t.textContent=p.n;svg.append(t)}});
+  host.append(svg);
+})();
+
+/* Financial lines */
+(function(){
+  const host=document.getElementById('finChart');const W=1000,H=360,L=70,R=120,T=20,B=44;const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Cumulative profit by month for three scenarios');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const series=Object.entries(DATA.fin);const min=-4000,max=28000;const x=i=>L+(W-L-R)*i/11;const y=v=>T+(H-T-B)*(max-v)/(max-min);
+  [-4000,0,4000,8000,12000,16000,20000,24000,28000].forEach(v=>{svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?css('--ink-3'):css('--rule-2')}));const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':'11',fill:css('--ink-2'),'font-family':'IBM Plex Mono, monospace'});t.textContent=(v/1000)+'k';svg.append(t)});
+  for(let i=0;i<12;i++){const t=el('text',{x:x(i),y:H-B+22,'text-anchor':'middle','font-size':'11',fill:css('--ink-2'),'font-family':'IBM Plex Mono, monospace'});t.textContent='M'+(i+1);svg.append(t)}
+  const cols=['var(--s1)','var(--s2)','var(--s3)'];
+  series.forEach(([name,vals],si)=>{const d=vals.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');svg.append(el('path',{d,fill:'none',stroke:cols[si],'stroke-width':'2.5','stroke-linejoin':'round'}));
+    vals.forEach((v,i)=>{const c=el('circle',{cx:x(i),cy:y(v),r:5,fill:cols[si],stroke:css('--card'),'stroke-width':'2'});c.addEventListener('mouseenter',e=>showTip(e,`${name}, month ${i+1}: SGD ${v.toLocaleString()}`));c.addEventListener('mousemove',moveTip);c.addEventListener('mouseleave',hideTip);svg.append(c)});
+    const t=el('text',{x:x(11)+8,y:y(vals[11])+4,'font-size':'12',fill:css('--ink'),'font-family':'Public Sans, sans-serif','font-weight':'600'});t.textContent=name;svg.append(t)});
+  host.append(svg);const leg=document.createElement('div');leg.className='legend';series.forEach(([n],i)=>{const s=document.createElement('span');const dot=document.createElement('i');dot.style.background=cols[i];s.append(dot,document.createTextNode(n+' scenario'));leg.append(s)});host.append(leg);const cap=document.createElement('div');cap.className='cap';cap.textContent='Cumulative profit after direct costs and SGD 3,000 fixed setup, SGD. Months 1–3 at half price for founding events.';host.append(cap);
+})();
+
+/* Navigation */
+(function(){
+  const slides=[document.getElementById('s0'),...document.querySelectorAll('section.slide')];const pn=document.getElementById('pn'),pf=document.getElementById('pf');
+  function current(){let idx=0;const mid=window.innerHeight*0.35;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)idx=i});return idx}
+  function update(){const i=current();pn.textContent=String(i).padStart(2,'0')+' / '+String(slides.length-1).padStart(2,'0');pf.style.width=(100*i/(slides.length-1))+'%'}
+  function go(d){const i=Math.max(0,Math.min(slides.length-1,current()+d));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+  document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key==='j'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='k'){e.preventDefault();go(-1)}});
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,284 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://limegre3n.github.io/wedding-camera/ops/brief.schema.json",
+  "title": "Event brief",
+  "description": "Everything needed to provision one wedding-camera event: a new Firebase project, its configuration documents, admin logins and the printed QR code. Times are wall-clock times in the event's time zone. Fields left out get the default shown; id, slug and pin are generated when absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coupleNames",
+    "startAt",
+    "endAt"
+  ],
+  "properties": {
+    "$schema": {
+      "title": "Schema",
+      "description": "Optional pointer to this schema, for editor autocompletion.",
+      "type": "string",
+      "default": "../../ops/brief.schema.json"
+    },
+    "id": {
+      "title": "Project id",
+      "description": "Google Cloud project id to create. Leave empty to generate tf-<yyyymm>-<names>-<4 random>. Cannot be changed after the project exists.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+      "default": null
+    },
+    "label": {
+      "title": "Short label",
+      "description": "Short name used to build the project id when id is empty. Defaults to the couple names.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 60,
+      "default": null
+    },
+    "demo": {
+      "title": "Demo event",
+      "description": "True only for the standing demo project shown to prospective couples: 3 snaps per phone, a Start a new demo button, and an automatic wipe every night. Never for a real event.",
+      "type": "boolean",
+      "default": false
+    },
+    "coupleNames": {
+      "title": "Couple names",
+      "description": "Shown at the top of the guest camera and gallery, e.g. \"Alex & Sam\".",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "default": ""
+    },
+    "eventDateText": {
+      "title": "Date as shown to guests",
+      "description": "Free text shown under the names, e.g. \"Saturday, 12 December 2026\". Generated from startAt when empty.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200,
+      "default": null
+    },
+    "startAt": {
+      "title": "Camera opens",
+      "description": "When guests can first pick up a camera, as \"YYYY-MM-DD HH:MM\" in the event time zone. About 2 hours before the ceremony.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}$",
+      "default": ""
+    },
+    "endAt": {
+      "title": "Camera closes",
+      "description": "When new guests can no longer join, as \"YYYY-MM-DD HH:MM\" in the event time zone. About noon the day after. Film already taken still uploads for 7 days.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}$",
+      "default": ""
+    },
+    "revealAt": {
+      "title": "Reveal on the big screen",
+      "description": "When the live wall starts showing the photos, as \"YYYY-MM-DD HH:MM\" in the event time zone. About 30 minutes before the party ends works well. Empty: photos show as they arrive. The host can change this at any time from the admin page.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}$",
+      "default": null
+    },
+    "timeZone": {
+      "title": "Event time zone",
+      "description": "IANA time zone the start/end times are written in, e.g. Asia/Singapore or Europe/London.",
+      "type": "string",
+      "default": "Asia/Singapore"
+    },
+    "slug": {
+      "title": "Secret link slug",
+      "description": "The secret part of the guest link /e/<slug>/ (6-32 letters or digits). Generated (10 characters) when empty. Anyone with it can join while the camera is open.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9]{6,32}$",
+      "default": null
+    },
+    "pin": {
+      "title": "Gallery PIN",
+      "description": "4-6 digit PIN guests enter to open the released gallery, as a quoted string. null generates a random 6-digit PIN.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4,6}$",
+      "default": null
+    },
+    "defaultSnaps": {
+      "title": "Snaps per phone",
+      "description": "How many photos each guest phone can take (1-100). Admins can grant more on the night.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10
+    },
+    "eventCap": {
+      "title": "Event photo cap",
+      "description": "Safety limit on the total number of photos accepted for the whole event (at least 10).",
+      "type": "integer",
+      "minimum": 10,
+      "default": 2500
+    },
+    "dateStamp": {
+      "title": "Date stamp",
+      "description": "Burn a 90s orange date stamp into the developed photos.",
+      "type": "boolean",
+      "default": true
+    },
+    "retentionDays": {
+      "title": "Retention (days)",
+      "description": "Days after the camera closes before everything is deleted (7-365).",
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 365,
+      "default": 90
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Look and copy of the guest camera and gallery.",
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "welcomeText": {
+          "title": "Welcome text",
+          "description": "Greeting on the guest camera's first screen (max 500 characters).",
+          "type": "string",
+          "maxLength": 500,
+          "default": "Grab the camera and catch the moments we’ll miss!"
+        },
+        "consentText": {
+          "title": "Consent line",
+          "description": "Shown before a guest's first photo (10-500 characters). Guests must see who will see their photos.",
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "default": "Photos you take will be shared with the couple and may appear in the wedding gallery."
+        },
+        "font": {
+          "title": "Font",
+          "description": "Typeface family for headings.",
+          "type": "string",
+          "enum": [
+            "system",
+            "serif",
+            "mono",
+            "rounded"
+          ],
+          "default": "system"
+        },
+        "monogramText": {
+          "title": "Monogram",
+          "description": "Short monogram such as A♥S (max 16 characters). Empty for none.",
+          "type": "string",
+          "maxLength": 16,
+          "default": ""
+        },
+        "heroImagePath": {
+          "title": "Hero image path",
+          "description": "Storage path of an uploaded hero image (theme/<file>), or null. Usually set later from the admin page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^theme/[^/]{1,200}$",
+          "default": null
+        },
+        "colors": {
+          "title": "Colours",
+          "description": "Hex colours (#rgb, #rrggbb or #rrggbbaa).",
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "bg": {
+              "title": "Background colour",
+              "description": "Page background.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "default": "#141210"
+            },
+            "accent": {
+              "title": "Accent colour",
+              "description": "Buttons and highlights.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "default": "#e8b04b"
+            },
+            "text": {
+              "title": "Text colour",
+              "description": "Body text.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "default": "#f5efe6"
+            }
+          }
+        }
+      }
+    },
+    "admins": {
+      "title": "Admin logins",
+      "description": "Who can sign in to the admin page. Passwords are generated and never stored in the brief.",
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "owner": {
+          "title": "Owner email",
+          "description": "Operator's admin login (also the default from ops/defaults.json).",
+          "type": "string",
+          "format": "email",
+          "default": ""
+        },
+        "client": {
+          "title": "Client email",
+          "description": "The couple's (or planner's) admin login. null for none.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "email",
+          "default": null
+        },
+        "clientPassword": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Client admin password",
+          "description": "Optional. Leave empty to generate a strong password; it is written only to events/<id>/secrets.json.",
+          "default": null,
+          "minLength": 8
+        }
+      }
+    },
+    "billingAccount": {
+      "title": "Billing account",
+      "description": "Cloud Billing account id to link (XXXXXX-XXXXXX-XXXXXX). Defaults to ops/defaults.json.",
+      "type": "string",
+      "pattern": "^[A-Z0-9]{6}-[A-Z0-9]{6}-[A-Z0-9]{6}$",
+      "default": ""
+    },
+    "region": {
+      "title": "Region",
+      "description": "Google Cloud region for Firestore, Storage and Functions. Must match REGION in functions/index.js.",
+      "type": "string",
+      "default": "asia-southeast1"
+    },
+    "budgetAmount": {
+      "type": "string",
+      "title": "Budget alert amount",
+      "description": "Monthly budget for the alert on this project's billing, as amount+currency code, e.g. 25USD or 35SGD. Alerts fire at 50/90/100%.",
+      "default": "25USD",
+      "pattern": "^[0-9]+(\\.[0-9]+)?[A-Z]{3}$"
+    }
+  }
+}

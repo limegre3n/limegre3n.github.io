@@ -1,0 +1,30 @@
+{
+  "$schema": "./brief.schema.json",
+  "id": null,
+  "label": "alexsam",
+  "coupleNames": "Alex & Sam",
+  "eventDateText": "Saturday, 12 December 2026",
+  "startAt": "2026-12-12 14:00",
+  "endAt": "2026-12-13 12:00",
+  "timeZone": "Asia/Singapore",
+  "slug": null,
+  "pin": null,
+  "defaultSnaps": 10,
+  "eventCap": 2500,
+  "dateStamp": true,
+  "retentionDays": 90,
+  "theme": {
+    "welcomeText": "Grab the camera and catch the moments we’ll miss!",
+    "consentText": "Photos you take will be shared with Alex & Sam and may appear in the wedding gallery.",
+    "font": "serif",
+    "monogramText": "A♥S",
+    "heroImagePath": null,
+    "colors": { "bg": "#141210", "accent": "#e8b04b", "text": "#f5efe6" }
+  },
+  "admins": {
+    "owner": "owner@example.com",
+    "client": "friend@example.com"
+  },
+  "billingAccount": "XXXXXX-XXXXXX-XXXXXX",
+  "region": "asia-southeast1"
+}
