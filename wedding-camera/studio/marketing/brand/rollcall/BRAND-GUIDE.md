@@ -74,6 +74,17 @@ nothing else competes with the photographs.
 
 ## 4. Logo system
 
+**Chosen 23 December 2026 (this replaces the earlier marks and wordmark below).** Files and
+rules: `logos/abstract/`.
+
+- **Main logo:** `words-coil.svg`. ROLL over CALL in cut-paper shapes, the O a roll of film
+  letting go of its frames. Cards, the wall, booklet, website. At least 60 px or 20 mm wide.
+- **Icon:** `coil-small.svg` (`coil-dark.svg` on black). App icon, browser tab, profile picture.
+  Use it in colour: in one colour, alone, it can look like a mosquito coil.
+- **Grounds:** the plain files on white or Naples Yellow, `-dark` on Black, `-mono` for one colour.
+- **Small brown text** on white uses #96560f, a darker Raw Sienna: #bb7125 is only about 3.8:1.
+- **Headlines** in Barlow Condensed 600, sentence case, so tender lines are not shouted.
+
 **Symbol marks (9 Dec, round 5).** The owner asked for a real mark, not styled letters. Five
 symbols were drawn as vectors and rated over five rounds; files, round sheets and scores are in
 `logos/README.md`. Recommended: **the film speech bubble** (primary symbol, 9/10), **the strip of
