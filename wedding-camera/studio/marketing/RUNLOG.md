@@ -2,6 +2,16 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-23 — Abstract logo directions, and a reveal that can be tonight or tomorrow
+
+**Done (engineering session, at the owner's request):**
+- The owner said in chat that **Roll Call is fine** as the name and asked for an artistic, abstract interpretation of the words. Three directions drawn in five rounds: `brand/rollcall/logos/abstract/` (words with a roll inside, coil, horn). Review page: https://claude.ai/artifact/NeSg2SeP5WPMHPTZ5ux6kT
+- Pitch book and leave-behind reworded: the reveal is the host's choice, same night (about 30 minutes before the end) or overnight. The automatic countdown is marked planned. Name set in plain type until the logo is chosen. PDFs reprinted.
+- `pitch-book/assets/` now ignores image files, because this repository is public. PDFs containing event photos must not be committed either.
+**Waiting for the owner:** a logo pick; D-001 status and owner note (agents do not set them); permission from the couple, and any photographer, for the family wedding photos.
+**Could not do:** a trade mark similarity search; final production curves.
+**Next run:** put the chosen logo into the pitch book, leave-behind and cards; fill the image slots from the demo event; then the video script. The older pitch book Artifacts still show the November wording.
+
 ## 2026-12-10 — Review of the owner's go-to-market and monetisation primer
 
 **Done:** Read the primer in full and set it against the research deck, `channels/PLAN.md` and the brand plan. Review in `research/primer-review-2026-12-10.md`: 13 takeaways with their impact, and 8 questions. Main findings: the plan holds (service-led, priced against the booth, partners central, web join avoids store fees and the Android gap); it needs a "versus a free shared album" position, one named beachhead, a post-event fit survey, and a re-timed calendar (SingStat shows Oct–Dec peaks and a September dip, against our September peak).

@@ -1,0 +1,4 @@
+# Public repository: event photos and screenshots never go in.
+*
+!README.md
+!.gitignore
