@@ -6,7 +6,8 @@ Newest first. Every run appends: Done / Waiting for the owner / Could not do / N
 
 **Done (engineering session, at the owner's request):**
 - The owner said in chat that **Roll Call is fine** as the name and asked for an artistic, abstract interpretation of the words. Three directions drawn in five rounds: `brand/rollcall/logos/abstract/` (words with a roll inside, coil, horn). Review page: https://claude.ai/artifact/NeSg2SeP5WPMHPTZ5ux6kT
-- Pitch book and leave-behind reworded: the reveal is the host's choice, same night (about 30 minutes before the end) or overnight. The automatic countdown is marked planned. Name set in plain type until the logo is chosen. PDFs reprinted.
+- Pitch book and leave-behind reworded: the reveal is the host's choice, same night (about 30 minutes before the end) or overnight. The automatic countdown is built (PRD ADMIN-013) and described as available; each project gets it when it is next deployed. Name set in plain type until the logo is chosen. PDFs reprinted.
+- On the owner's steer (once.film/wedding, "selling an emotion"): the booklet and handout now open on *See the night from every seat* and the moments a couple would miss; features come after. Notes: `research/once-film-2026-12-23.md`. The visual reskin waits for the logo.
 - `pitch-book/assets/` now ignores image files, because this repository is public. PDFs containing event photos must not be committed either.
 **Waiting for the owner:** a logo pick; D-001 status and owner note (agents do not set them); permission from the couple, and any photographer, for the family wedding photos.
 **Could not do:** a trade mark similarity search; final production curves.
